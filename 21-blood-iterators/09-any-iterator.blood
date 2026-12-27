@@ -1,0 +1,23 @@
+struct Countdown { left: u64 }
+
+impl std.Iter<u64> for Countdown {
+    fn next(mut c: Countdown) -> Option<u64> {
+        if c.left == 0 { return .None }
+        c.left -= 1
+        .Some(c.left + 1)
+    }
+}
+
+fn sum<I: std.Iter<u64>>(move items: I) -> u64 {
+    let total: u64 = 0
+    while items.next() is .Some(n) { total += n }
+    total
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln("${sum(Countdown { left: 4 })} ${sum(std.iter.range(0, 5))}")
+
+    let list: Vec<u64> = [100]
+    list.extend(Countdown { left: 3 })
+    std.sys.Stdio.eprintln("$list")
+}

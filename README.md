@@ -52,6 +52,8 @@ Each folder has a README with the command and the output of every example. A few
 | 18 | [How to Use Closures in Blood](https://blog.petehouston.com/posts/blood-closures) | [`18-blood-closures`](18-blood-closures) | Brace syntax, captures, own functions with closures, fn types |
 | 19 | [How to Use Traits in Blood](https://blog.petehouston.com/posts/blood-traits) | [`19-blood-traits`](19-blood-traits) | trait, impl, default methods, bounds, Show, enum or trait |
 | 20 | [How to Use Generics in Blood](https://blog.petehouston.com/posts/blood-generics) | [`20-blood-generics`](20-blood-generics) | Type parameters, bounds, generic structs and methods |
+| 21 | [How to Use Iterators in Blood](https://blog.petehouston.com/posts/blood-iterators) | [`21-blood-iterators`](21-blood-iterators) | for, filter, map, fold, own iterators, lazy sequences |
+| 22 | [How to Use Derive in Blood](https://blog.petehouston.com/posts/blood-derive) | [`22-blood-derive`](22-blood-derive) | Show, Eq, Ord, Hash, Default, Copy, Json, hiding a field |
 
 ## Having a question?
 

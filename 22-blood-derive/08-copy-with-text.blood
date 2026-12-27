@@ -1,0 +1,8 @@
+@derive(Copy)
+struct Tag { name: str }
+
+pub fn main() needs { std.sys.Stdio } {
+    let a = Tag { name: "new" }
+    let b = a
+    std.sys.Stdio.eprintln("${a.name} ${b.name}")
+}

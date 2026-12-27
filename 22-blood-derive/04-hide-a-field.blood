@@ -1,0 +1,12 @@
+@derive(Show)
+struct Login {
+    user: str
+    @std.Show(show: hidden) password: str
+}
+
+fn hidden(_value: str, mut out: str) { out.push("(hidden)") }
+
+pub fn main() needs { std.sys.Stdio } {
+    let login = Login { user: "ana", password: "correct horse" }
+    std.sys.Stdio.eprintln("$login")
+}

@@ -1,0 +1,15 @@
+@derive(Copy, Eq, Hash)
+struct Cell { row: u64, col: u64 }
+
+pub fn main() needs { std.sys.Stdio } {
+    let board: Map<Cell, str> = Map.new()
+    board.insert(Cell { row: 1, col: 1 }, "X")
+    board.insert(Cell { row: 0, col: 2 }, "O")
+    for row in 0..3u64 {
+        let line = ""
+        for col in 0..3u64 {
+            line.push(board.get(Cell { row, col }) ?? ".")
+        }
+        std.sys.Stdio.eprintln(line)
+    }
+}

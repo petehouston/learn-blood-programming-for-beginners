@@ -1,0 +1,8 @@
+pub fn main() needs { std.sys.Stdio } {
+    let numbers: Vec<u64> = [1, 2, 3, 4, 5, 6]
+    let sum: u64 = 0
+    for n in numbers {
+        if n % 2 == 0 { sum += n * n }
+    }
+    std.sys.Stdio.eprintln("$sum")
+}

@@ -1,0 +1,13 @@
+struct Order { customer: str, cents: u64, paid: bool }
+
+pub fn main() needs { std.sys.Stdio } {
+    let orders: Vec<Order> = [
+        Order { customer: "Ana", cents: 4500, paid: true },
+        Order { customer: "Leo", cents: 1200, paid: false },
+        Order { customer: "Mia", cents: 8000, paid: true },
+    ]
+    let paid = orders.filter { o => o.paid }
+    let names = paid.map { o => o.customer.clone() }
+    let sum = paid.fold(0u64, { total, o => total + o.cents })
+    std.sys.Stdio.eprintln("$names paid $sum cents")
+}

@@ -1,0 +1,7 @@
+@derive(Default, Show)
+struct Settings { theme: str = "light", volume: u64, muted: bool, recent: Vec<str> }
+
+pub fn main() needs { std.sys.Stdio } {
+    let s = Settings.default()
+    std.sys.Stdio.eprintln("$s")
+}

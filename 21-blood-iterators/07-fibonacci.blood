@@ -1,0 +1,19 @@
+struct Fibonacci { a: u64 = 0, b: u64 = 1 }
+
+impl std.Iter<u64> for Fibonacci {
+    fn next(mut f: Fibonacci) -> Option<u64> {
+        let result = f.a
+        f.a = f.b
+        f.b += result
+        .Some(result)
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let small: Vec<u64> = []
+    for n in (Fibonacci {}) {
+        if n > 100 { break }
+        small.push(n)
+    }
+    std.sys.Stdio.eprintln("$small")
+}

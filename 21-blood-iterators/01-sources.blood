@@ -1,0 +1,13 @@
+pub fn main() needs { std.sys.Stdio } {
+    let cities: Vec<str> = ["Rome", "Oslo"]
+    for city in cities { std.sys.Stdio.eprintln(city) }
+    for n in 1..=2u64 { std.sys.Stdio.eprintln("number $n") }
+    for (at, c) in "né!".char_indices() {
+        std.sys.Stdio.eprintln("byte $at: ${std.text.from_scalar(c)}")
+    }
+
+    let ages: Map<str, u64> = Map.new()
+    ages.insert("Ana", 34)
+    ages.insert("Leo", 41)
+    for (name, age) in ages.entries() { std.sys.Stdio.eprintln("$name: $age") }
+}

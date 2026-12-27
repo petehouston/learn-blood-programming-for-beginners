@@ -1,0 +1,7 @@
+pub fn main() needs { std.sys.Stdio } {
+    let numbers = std.iter.range(1, 4)
+    std.sys.Stdio.eprintln("${numbers.next() ?? 0}")
+    std.sys.Stdio.eprintln("${numbers.next() ?? 0}")
+    while numbers.next() is .Some(n) { std.sys.Stdio.eprintln("then $n") }
+    std.sys.Stdio.eprintln("${numbers.next() is .None}")
+}

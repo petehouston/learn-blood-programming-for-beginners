@@ -1,0 +1,33 @@
+struct Blocks { lines: Vec<str>, at: u64 = 0 }
+
+fn Blocks.of(text: str) -> Blocks { Blocks { lines: text.lines() } }
+
+impl std.Iter<Vec<str>> for Blocks {
+    fn next(mut b: Blocks) -> Option<Vec<str>> {
+        while b.at < b.lines.len() && b.lines[b.at].is_empty() { b.at += 1 }
+        if b.at == b.lines.len() { return .None }
+        let block: Vec<str> = []
+        while b.at < b.lines.len() && !b.lines[b.at].is_empty() {
+            block.push(b.lines[b.at].clone())
+            b.at += 1
+        }
+        .Some(block)
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let text = """
+        Ana
+        Oslo
+
+        Leo
+        Rome
+        Italy
+
+
+        Mia
+        """
+    for block in Blocks.of(text) {
+        std.sys.Stdio.eprintln("${block.len()} lines: ${std.text.join(block, ", ")}")
+    }
+}

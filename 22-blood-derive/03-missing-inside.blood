@@ -1,0 +1,8 @@
+enum Status { Open, Paid }
+
+@derive(Show)
+struct Order { id: u64, status: Status }
+
+pub fn main() needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln("${Order { id: 7, status: .Open }}")
+}

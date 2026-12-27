@@ -1,0 +1,16 @@
+@derive(Copy, Show, Eq, Ord)
+enum Priority { Low, Normal, High }
+
+@derive(Eq, Ord)
+struct Task { priority: Priority, title: str }
+
+pub fn main() needs { std.sys.Stdio } {
+    let tasks: Vec<Task> = [
+        Task { priority: .High, title: "pay the rent" },
+        Task { priority: .Low, title: "wash the car" },
+        Task { priority: .High, title: "call Leo" },
+    ]
+    tasks.sort()
+    for t in tasks { std.sys.Stdio.eprintln("${t.priority} ${t.title}") }
+    std.sys.Stdio.eprintln("${std.num.max(Priority.Low, Priority.Normal)}")
+}

@@ -1,0 +1,10 @@
+@derive(Show)
+enum Status { Open, Paid { cents: u64 } }
+
+@derive(Show)
+struct Order { id: u64, status: Status, items: Vec<str> }
+
+pub fn main() needs { std.sys.Stdio } {
+    let order = Order { id: 7, status: .Paid(4500), items: ["mug", "pen"] }
+    std.sys.Stdio.eprintln("$order")
+}

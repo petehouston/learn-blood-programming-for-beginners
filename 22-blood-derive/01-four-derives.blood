@@ -1,0 +1,13 @@
+@derive(Show, Eq, Ord, Hash)
+struct Version { major: u64, minor: u64, patch: u64 }
+
+pub fn main() needs { std.sys.Stdio } {
+    let a = Version { major: 1, minor: 9, patch: 4 }
+    let b = Version { major: 1, minor: 10, patch: 0 }
+    std.sys.Stdio.eprintln("$a")
+    std.sys.Stdio.eprintln("equal: ${a == b}, older: ${a < b}")
+
+    let known: Set<Version> = Set.new()
+    known.insert(a.clone())
+    std.sys.Stdio.eprintln("${known.contains(a)} ${known.contains(b)}")
+}
