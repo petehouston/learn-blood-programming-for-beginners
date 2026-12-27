@@ -1,0 +1,13 @@
+fn days_between(a: std.time.Date, b: std.time.Date) -> i64 {
+    std.time.days_from_civil(b) - std.time.days_from_civil(a)
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.Malformed } {
+    let start = std.time.parse_date("2027-01-31")?
+    let finish = std.time.parse_date("2027-03-15")?
+    std.sys.Stdio.eprintln("${days_between(start, finish)} days")
+    std.sys.Stdio.eprintln("start is earlier: ${start < finish}")
+    for months in 1i64..4 {
+        std.sys.Stdio.eprintln("+$months: ${std.time.add_months(start, months)}")
+    }
+}

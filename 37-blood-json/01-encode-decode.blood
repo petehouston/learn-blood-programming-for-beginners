@@ -1,0 +1,11 @@
+@derive(std.Json, Show)
+struct Book { title: str, pages: u64, read: bool }
+
+pub fn main() needs { std.sys.Stdio } fails { std.json.Bad } {
+    let book = Book { title: "The Long Walk", pages: 320, read: false }
+    let text = std.json.encode(book)
+    std.sys.Stdio.eprintln(text)
+
+    let copy = std.json.decode<Book>(text)?
+    std.sys.Stdio.eprintln("${copy.title}, ${copy.pages} pages")
+}

@@ -1,0 +1,15 @@
+fn slow_sum(n: u64) -> u64 {
+    let sum: u64 = 0
+    for i in 0..n { sum += i % 7 }
+    sum
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Clock } {
+    let timer = std.time.Timer.start()
+    let result = slow_sum(1_000_000)
+    let ms = timer.elapsed_ms()
+    std.sys.Stdio.eprintln("result $result, less than a second: ${ms < 1000}")
+
+    std.time.sleep(std.time.millis(20))
+    std.sys.Stdio.eprintln("at least 20 ms later: ${timer.elapsed_ms() >= 20}")
+}

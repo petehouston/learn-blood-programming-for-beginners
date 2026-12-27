@@ -1,0 +1,20 @@
+@derive(std.Json)
+struct Settings { theme: str = "light", font_size: u64 = 14 }
+
+fn load(path: str) -> Settings needs { std.sys.Fs } {
+    let text = std.sys.Fs.read_text(path) ?? "{}"
+    std.json.decode<Settings>(text) ?? Settings {}
+}
+
+fn save(path: str, s: Settings) needs { std.sys.Fs } fails { std.sys.IoError } {
+    std.sys.Fs.write_atomic(path, std.json.encode_pretty(s))?
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError } {
+    let settings = load("settings.json")
+    std.sys.Stdio.eprintln("${settings.theme}, ${settings.font_size}")
+    settings.theme = "dark"
+    save("settings.json", settings)?
+    std.sys.Stdio.eprintln("now ${load("settings.json").theme}")
+    std.sys.Fs.remove("settings.json")?
+}

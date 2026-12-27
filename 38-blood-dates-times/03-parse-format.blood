@@ -1,0 +1,17 @@
+fn check(text: str) -> str {
+    let date: Option<std.time.Date> = try std.time.parse_date(text)
+    match date {
+        .Some(d) => "${d.day.to_u64()} ${std.time.month_long(d.month)} ${d.year}",
+        .None => "'$text' isn't a date",
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.Malformed } {
+    for text in ["2027-05-09", "2027-02-29", "9.5.2027"] {
+        std.sys.Stdio.eprintln(check(text))
+    }
+    let moment = std.time.parse_rfc3339("2027-05-09T18:30:00Z")?
+    let when = std.time.utc(moment)
+    std.sys.Stdio.eprintln(std.time.format_civil(when, "%A, %e %B %Y, %H:%M"))
+    std.sys.Stdio.eprintln(std.time.format_civil(when, "%d/%m/%y"))
+}

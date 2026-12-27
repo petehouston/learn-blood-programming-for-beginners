@@ -1,0 +1,8 @@
+pub fn main() needs { std.sys.Stdio } fails { std.Malformed } {
+    let party = std.time.date(2027, 2, 27)?
+    let day = std.time.weekday_long(std.time.weekday(party))
+    std.sys.Stdio.eprintln("$party is a $day")
+    std.sys.Stdio.eprintln("three days later: ${std.time.add_days(party, 3)}")
+    std.sys.Stdio.eprintln("a week before: ${std.time.add_days(party, -7)}")
+    std.sys.Stdio.eprintln("leap year: ${std.time.is_leap(party.year)}")
+}

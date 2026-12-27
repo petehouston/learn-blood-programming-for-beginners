@@ -1,0 +1,20 @@
+fn first_city(data: std.json.Value) -> Option<str> {
+    data.get_view("results")?.at_view(0)?.get_view("city")?.as_str()
+}
+
+fn temperature(list: std.json.Value, i: u64) -> Option<i64> {
+    list.at_view(i)?.get_view("temp")?.as_i64()
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.json.Bad } {
+    let text = r#"{"count": 2, "results": [{"city": "Oslo", "temp": -3}, {"city": "Rome"}]}"#
+    let data = std.json.Value.parse(text)?
+    std.sys.Stdio.eprintln(first_city(data) ?? "no city")
+
+    let results = data.get_view("results")
+    if results is .Some(list) {
+        for i in 0..list.len() {
+            std.sys.Stdio.eprintln("$i: ${temperature(list, i) ?? 999}")
+        }
+    }
+}

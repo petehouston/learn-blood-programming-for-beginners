@@ -1,0 +1,14 @@
+fn show(name: str, moment: std.time.Timestamp, hours: i64) -> str {
+    let there = std.time.at_offset(moment, hours * 3600)
+    "$name: ${std.time.format_civil(there, "%a %H:%M")}"
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.Malformed, std.Overflow } {
+    let call = std.time.parse_rfc3339("2027-05-09T20:00:00+02:00")?
+    std.sys.Stdio.eprintln(show("London", call, 1))
+    std.sys.Stdio.eprintln(show("New York", call, -4))
+    std.sys.Stdio.eprintln(show("Sydney", call, 10))
+
+    let end = std.time.add(call, std.time.seconds(45 * 60))?
+    std.sys.Stdio.eprintln("it ends at ${std.time.format_rfc3339(end)}")
+}

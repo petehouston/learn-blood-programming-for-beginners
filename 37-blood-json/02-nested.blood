@@ -1,0 +1,22 @@
+@derive(std.Json)
+struct Author { name: str, born: Option<u64> }
+
+@derive(std.Json)
+struct Book { title: str, authors: Vec<Author>, tags: Vec<str> }
+
+pub fn main() needs { std.sys.Stdio } {
+    let book = Book {
+        title: "Two Cooks",
+        authors: [
+            Author { name: "Ana", born: .Some(1980) },
+            Author { name: "Leo", born: .None },
+        ],
+        tags: ["food", "travel"],
+    }
+    std.sys.Stdio.eprintln(std.json.encode_pretty(book))
+
+    let stock: Map<str, u64> = Map.new()
+    stock.insert("tea", 12)
+    stock.insert("cake", 3)
+    std.sys.Stdio.eprintln(std.json.encode(stock))
+}

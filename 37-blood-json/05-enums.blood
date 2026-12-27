@@ -1,0 +1,21 @@
+@derive(std.Json)
+@std.Json(tag: "type")
+enum Event {
+    Login { user: str },
+    Payment { user: str, cents: u64 },
+}
+
+fn describe(e: Event) -> str {
+    match e {
+        .Login { user } => "$user is here",
+        .Payment { user, cents } => "$user paid $cents cents",
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.json.Bad } {
+    std.sys.Stdio.eprintln(std.json.encode(Event.Login { user: "leo" }))
+    let text = r#"[{"type": "Login", "user": "ana"}, {"type": "Payment", "user": "ana", "cents": 250}]"#
+    for event in std.json.decode<Vec<Event>>(text)? {
+        std.sys.Stdio.eprintln(describe(event))
+    }
+}

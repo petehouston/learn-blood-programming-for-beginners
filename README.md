@@ -68,6 +68,8 @@ Each folder has a README with the command and the output of every example. A few
 | 34 | [How to Read User Input in Blood](https://blog.petehouston.com/posts/blood-read-user-input) | [`34-blood-read-user-input`](34-blood-read-user-input) | StdinLineReader, prompts, numbers, loops, piped input, tests |
 | 35 | [How to Read and Write Files in Blood](https://blog.petehouston.com/posts/blood-read-write-files) | [`35-blood-read-write-files`](35-blood-read-write-files) | read_text, write_text, append, lines, folders, paths, errors |
 | 36 | [How to Read Command Line Arguments in Blood](https://blog.petehouston.com/posts/blood-command-line-arguments) | [`36-blood-command-line-arguments`](36-blood-command-line-arguments) | std.os.args, cli.Command, options, flags, subcommands, exit codes |
+| 37 | [How to Read and Write JSON in Blood](https://blog.petehouston.com/posts/blood-json) | [`37-blood-json`](37-blood-json) | std.Json, encode, decode, attributes, errors, std.json.Value |
+| 38 | [How to Work With Dates and Times in Blood](https://blog.petehouston.com/posts/blood-dates-times) | [`38-blood-dates-times`](38-blood-dates-times) | Date, Timestamp, Duration, parsing, formatting, offsets, Timer |
 
 ## Having a question?
 

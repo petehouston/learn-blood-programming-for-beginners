@@ -1,0 +1,20 @@
+@derive(std.Json, Show)
+struct Item { name: str, price: f64, count: u64 = 1, note: Option<str> }
+
+fn load(text: str) -> str {
+    match try { std.json.decode<Item>(text)? } {
+        .Ok(item) => "ok: $item",
+        .Err(e) => "bad: ${e.format_in(text)}",
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let tests: Vec<str> = [
+        r#"{"name": "tea", "price": 2.5, "count": 3}"#,
+        r#"{"name": "tea", "price": 2.5, "color": "green"}"#,
+        r#"{"name": "tea", "price": "cheap"}"#,
+        r#"{"price": 2.5}"#,
+        r#"{"name": "tea", "#,
+    ]
+    for text in tests { std.sys.Stdio.eprintln(load(text)) }
+}
