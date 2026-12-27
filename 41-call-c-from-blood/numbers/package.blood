@@ -1,0 +1,9 @@
+Package {
+    name: "numbers"
+    version: "0.1.0"
+    entry: "numbers.main"
+    ffi: Ffi {
+        symbols: ["nums_*"]
+        common: Link { c_sources: ["numbers.c"] }
+    }
+}

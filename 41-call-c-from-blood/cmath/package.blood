@@ -1,0 +1,8 @@
+Package {
+    name: "cmath"
+    version: "0.1.0"
+    entry: "cmath.main"
+    ffi: Ffi {
+        symbols: ["abs", "strlen"]
+    }
+}

@@ -1,0 +1,6 @@
+namespace hello
+
+pub fn main() needs { std.sys.Stdio } {
+    let words: Vec<str> = ["Hello", "from", "WebAssembly"]
+    std.sys.Stdio.eprintln(std.text.join(words, " "))
+}

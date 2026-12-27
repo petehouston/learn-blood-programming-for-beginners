@@ -1,0 +1,13 @@
+namespace cmath
+
+extern service CLib {
+    fn absolute(n: i32) -> i32 = "abs"
+    fn text_length(s: std.ffi.CStr) -> u64 = "strlen"
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    provide { CLib } {
+        std.sys.Stdio.eprintln("${CLib.absolute(-42)}")
+        std.sys.Stdio.eprintln("${CLib.text_length(c"hello")}")
+    }
+}

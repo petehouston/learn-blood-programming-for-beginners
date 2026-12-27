@@ -1,0 +1,18 @@
+namespace words
+
+@export("words_count")
+pub fn count(text: [u8]) -> u64 {
+    let words: u64 = 0
+    let inside = false
+    for b in text {
+        let is_space = b == ' ' || b == '\n'
+        if !is_space && !inside { words += 1 }
+        inside = !is_space
+    }
+    words
+}
+
+test "counts words" {
+    assert count("  two words ") == 2
+    assert count("") == 0
+}

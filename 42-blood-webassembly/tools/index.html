@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Word counter</title>
+<style>
+  body { font: 18px/1.5 system-ui; max-width: 40rem; margin: 3rem auto; padding: 0 1rem }
+  textarea { width: 100%; height: 10rem; font: inherit; padding: .75rem; box-sizing: border-box }
+  output { font-size: 2rem; font-weight: 700; color: #b3142d }
+</style>
+<h1>Word counter</h1>
+<textarea id="text">Type something here, and Blood counts the words.</textarea>
+<p><output id="count">0</output> words</p>
+<script type="module">
+  import { load } from "./tools.mjs";
+  const tools = await load(await (await fetch("tools.wasm")).arrayBuffer());
+  const text = document.querySelector("#text");
+  const update = () => { document.querySelector("#count").value = tools.countWords(text.value); };
+  text.addEventListener("input", update);
+  update();
+</script>

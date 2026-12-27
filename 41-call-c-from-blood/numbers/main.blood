@@ -1,0 +1,25 @@
+namespace numbers
+
+extern service Native {
+    fn average(values: [i32]) -> f64 = "nums_average"
+    fn shout(mut text: [u8]) = "nums_shout"
+}
+
+pub fn average(values: Vec<i32>) -> f64 needs { Native } { Native.average(values) }
+
+pub fn shout(text: str) -> str needs { Native } {
+    let bytes = std.bytes.of_str(text)
+    Native.shout(mut bytes)
+    bytes.to_str() ?? ""
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    provide { Native } {
+        std.sys.Stdio.eprintln("${average([1, 2, 6])}")
+        std.sys.Stdio.eprintln(shout("hello from c"))
+    }
+}
+
+test "the average of nothing is zero" {
+    provide { Native } { assert average([]) == 0.0 }
+}

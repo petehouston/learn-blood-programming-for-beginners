@@ -72,6 +72,8 @@ Each folder has a README with the command and the output of every example. A few
 | 38 | [How to Work With Dates and Times in Blood](https://blog.petehouston.com/posts/blood-dates-times) | [`38-blood-dates-times`](38-blood-dates-times) | Date, Timestamp, Duration, parsing, formatting, offsets, Timer |
 | 39 | [How to Send HTTP Requests in Blood](https://blog.petehouston.com/posts/blood-http-requests) | [`39-blood-http-requests`](39-blood-http-requests) | http client, JSON, POST, errors, timeouts, stub |
 | 40 | [How to Use SQLite in Blood](https://blog.petehouston.com/posts/blood-sqlite) | [`40-blood-sqlite`](40-blood-sqlite) | bsqlite, tables, parameters, rows, transactions, tests |
+| 41 | [How to Call C Code From Blood](https://blog.petehouston.com/posts/call-c-from-blood) | [`41-call-c-from-blood`](41-call-c-from-blood) | extern service, ffi, arrays, text, exporting functions |
+| 42 | [How to Compile Blood to WebAssembly](https://blog.petehouston.com/posts/blood-webassembly) | [`42-blood-webassembly`](42-blood-webassembly) | wasm32 targets, WASI, exports, memory, a page in the browser |
 
 ## Having a question?
 
