@@ -1,0 +1,40 @@
+# Learn Blood Programming for Beginners
+
+All the code from [Learn Blood Programming for Beginners](https://blog.petehouston.com/series/learn-blood-programming-for-beginners), a series on [my blog](https://blog.petehouston.com). It starts with installing Blood and goes on to complete projects, such as a to-do app and a REST API. There is one folder for each post.
+
+> [!WARNING]
+> Blood is early pre-alpha and will change a lot, with no backward compatibility before 1.0. The ownership checker has known gaps. The cryptography and TLS are unaudited. Do not use them in production.
+
+## What you will learn
+
+- **The language:** variables, types, functions, structs, enums, pattern matching, error handling, ownership, closures, traits, generics, iterators, contracts, services and namespaces
+- **The tools:** packages, unit tests, property tests, debugging, linting, profiling and upgrades
+- **Everyday tasks:** user input, files, command line arguments, JSON, dates, HTTP requests, SQLite, C code and WebAssembly
+- **Projects:** a guessing game, a word counter, a to-do app, a REST API and a desktop app
+
+## Run the code
+
+The code is written for Blood 0.0.25. Install it first. The post [How to Install Blood and Run Your First Program](https://blog.petehouston.com/posts/install-blood-first-program) shows how to do that. Then get the repository and run your first program:
+
+```bash
+git clone https://github.com/petehouston/learn-blood-programming-for-beginners.git
+cd learn-blood-programming-for-beginners/01-install-blood-first-program/hello
+blood run
+```
+
+Each folder has a README with the command and the output of every example. A few things to know:
+
+- Some examples fail on purpose, to show what a message from the compiler looks like. The README says so.
+- A few outputs are different on every computer, such as times and random numbers.
+- The commands are for Linux and macOS.
+
+## All posts
+
+| # | Post | Code | Summary |
+|---|---|---|---|
+| 1 | [How to Install Blood and Run Your First Program](https://blog.petehouston.com/posts/install-blood-first-program) | [`01-install-blood-first-program`](01-install-blood-first-program) | Install, blood new, run, test, check, build, single files |
+| 2 | [Basic Syntax of Blood](https://blog.petehouston.com/posts/blood-basic-syntax) | [`02-blood-basic-syntax`](02-blood-basic-syntax) | main, printing, comments, blocks, namespaces, naming |
+
+## Having a question?
+
+If you have any question, open an issue on this repo or send me a message through the [contact page](https://blog.petehouston.com/contact) on my blog.

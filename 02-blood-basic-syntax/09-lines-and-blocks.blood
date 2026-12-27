@@ -1,0 +1,10 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let seconds: u64 = 2 * 60 * 60
+        + 30 * 60
+        + 15
+    let label = {
+        let minutes = seconds / 60
+        "$minutes minutes"
+    }
+    std.sys.Stdio.write_out("$seconds seconds are $label\n")?
+}

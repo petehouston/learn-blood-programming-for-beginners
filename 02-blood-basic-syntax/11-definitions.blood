@@ -1,0 +1,10 @@
+struct Ticket { price: u64, seat: str }
+
+fn describe(t: Ticket) -> str {
+    "seat ${t.seat} for ${t.price} dollars"
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let ticket = Ticket { price: 35, seat: "B12" }
+    std.sys.Stdio.write_out("${describe(ticket)}\n")?
+}

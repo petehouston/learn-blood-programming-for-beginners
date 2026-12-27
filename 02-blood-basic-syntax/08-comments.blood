@@ -1,0 +1,8 @@
+/// Converts a temperature from Celsius to Fahrenheit.
+fn to_fahrenheit(celsius: f64) -> f64 {
+    celsius * 1.8 + 32.0 // the usual formula
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${to_fahrenheit(21.5)}\n")?
+}

@@ -1,0 +1,6 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("one ")?
+    std.sys.Stdio.write_out("line\n")?
+    std.sys.Stdio.write_out("a tab:\tand a \"quote\"\n")?
+    std.sys.Stdio.write_out("it costs $$5\n")?
+}

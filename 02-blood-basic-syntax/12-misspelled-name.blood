@@ -1,0 +1,4 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let count: u64 = 1
+    std.sys.Stdio.write_out("$cuont\n")?
+}

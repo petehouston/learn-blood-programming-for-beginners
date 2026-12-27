@@ -1,0 +1,7 @@
+namespace app
+
+fn double(n: u64) -> u64 { n * 2 }
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${double(4)} ${app.double(5)}\n")?
+}

@@ -1,0 +1,4 @@
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln("the config file is missing")
+    2
+}

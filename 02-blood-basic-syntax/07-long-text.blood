@@ -1,0 +1,8 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let help = """
+        Usage: tickets [command]
+          list    show all tickets
+          buy     buy a ticket
+        """
+    std.sys.Stdio.write_out("$help\n")?
+}

@@ -1,0 +1,3 @@
+pub fn main() {
+    std.sys.Stdio.write_out("Hello\n")
+}
