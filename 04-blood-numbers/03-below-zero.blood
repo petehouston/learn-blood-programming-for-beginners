@@ -1,0 +1,8 @@
+fn missing(have: u64, want: u64) -> u64 {
+    want - have
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${missing(3, 5)}\n")?
+    std.sys.Stdio.write_out("${missing(8, 5)}\n")?
+}

@@ -1,0 +1,8 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let a: i64 = 17
+    let b: i64 = 5
+    std.sys.Stdio.write_out("${a + b} ${a - b} ${a * b} ${a / b} ${a % b} ${-a}\n")?
+
+    let x: f64 = 17.0
+    std.sys.Stdio.write_out("${x / 5.0} ${x % 5.0}\n")?
+}

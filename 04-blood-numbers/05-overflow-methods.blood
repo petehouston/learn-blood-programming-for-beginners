@@ -1,0 +1,10 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let level: u8 = 250
+    std.sys.Stdio.write_out("${level.saturating_add(10)}\n")?
+    std.sys.Stdio.write_out("${level.wrapping_add(10)}\n")?
+    std.sys.Stdio.write_out("${level.checked_add(10) ?? 0}\n")?
+    std.sys.Stdio.write_out("${level.checked_add(3) ?? 0}\n")?
+
+    let stock: u64 = 3
+    std.sys.Stdio.write_out("${stock.saturating_sub(5)}\n")?
+}

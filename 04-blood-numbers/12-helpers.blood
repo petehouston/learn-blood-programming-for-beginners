@@ -1,0 +1,11 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let offers: Vec<u64> = [240, 199, 310]
+    let best = offers[0]
+    for price in offers { best = std.num.min(best, price) }
+    std.sys.Stdio.write_out("the best price is $best\n")?
+
+    let yesterday: i64 = 12
+    let today: i64 = -3
+    std.sys.Stdio.write_out("${(today - yesterday).abs()} degrees of difference\n")?
+    std.sys.Stdio.write_out("${std.num.clamp(130u64, 0, 100)} percent\n")?
+}

@@ -1,0 +1,5 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let points: u64 = 10
+    points = "ten"
+    std.sys.Stdio.write_out("$points\n")?
+}

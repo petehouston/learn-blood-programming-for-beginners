@@ -1,0 +1,8 @@
+const SECONDS_PER_DAY: u64 = 24 * 60 * 60
+const WEEKDAYS: [str; 3] = ["Mon", "Tue", "Wed"]
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let days: u64 = 3
+    std.sys.Stdio.write_out("$days days are ${days * SECONDS_PER_DAY} seconds\n")?
+    std.sys.Stdio.write_out("the first day is ${WEEKDAYS[0]}\n")?
+}

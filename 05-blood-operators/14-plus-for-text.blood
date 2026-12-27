@@ -1,0 +1,5 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let first = "Ana"
+    let full = first + " Lee"
+    std.sys.Stdio.write_out("$full\n")?
+}

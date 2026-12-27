@@ -1,0 +1,8 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let minutes: u64 = 135
+    std.sys.Stdio.write_out("${minutes / 60} h ${minutes % 60} min\n")?
+
+    let a: i64 = -7
+    std.sys.Stdio.write_out("${a / 2} and ${a % 2}\n")?
+    std.sys.Stdio.write_out("${a.div_floor(2)} and ${a.rem_floor(2)}\n")?
+}

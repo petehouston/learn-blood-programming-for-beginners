@@ -1,0 +1,7 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let primes: [u64; 4] = [2, 3, 5, 7]
+    let guests: Vec<str> = ["Ana", "Leo"]
+    guests.push("Mia")
+    std.sys.Stdio.write_out("${primes[0]} and ${primes[3]}\n")?
+    std.sys.Stdio.write_out("${guests.len()} guests, the last one is ${guests[2]}\n")?
+}

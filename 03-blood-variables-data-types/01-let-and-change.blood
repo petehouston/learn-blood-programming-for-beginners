@@ -1,0 +1,9 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let name = "Ana"
+    let points: u64 = 10
+    std.sys.Stdio.write_out("$name has $points points\n")?
+
+    points = 25
+    points += 5
+    std.sys.Stdio.write_out("$name has $points points\n")?
+}

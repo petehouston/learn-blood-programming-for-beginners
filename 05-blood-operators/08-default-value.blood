@@ -1,0 +1,7 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let port = std.num.parse_u64("80a") ?? 8080
+    let names: Vec<str> = ["Ana", "Leo"]
+    let third = names.get(2) ?? "nobody"
+    let nickname: Option<str> = .None
+    std.sys.Stdio.write_out("$port $third ${nickname ?? "no nickname"}\n")?
+}

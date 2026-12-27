@@ -1,0 +1,4 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let age = 34
+    std.sys.Stdio.write_out("$age\n")?
+}

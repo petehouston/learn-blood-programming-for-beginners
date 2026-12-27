@@ -1,0 +1,7 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let age: u8 = 34
+    let adult = age >= 18
+    let member = false
+    std.sys.Stdio.write_out("adult: $adult, member: $member\n")?
+    std.sys.Stdio.write_out("free entry: ${adult && member}\n")?
+}

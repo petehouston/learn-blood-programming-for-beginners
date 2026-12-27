@@ -1,0 +1,9 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let n: u64 = 10
+    n += 5
+    n -= 3
+    n *= 4
+    n /= 6
+    n %= 5
+    std.sys.Stdio.write_out("$n\n")?
+}

@@ -1,0 +1,6 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let age: u64 = 30
+    if 18 <= age <= 65 {
+        std.sys.Stdio.write_out("working age\n")?
+    }
+}

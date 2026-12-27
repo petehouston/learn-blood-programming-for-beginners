@@ -1,0 +1,7 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let color = std.num.parse_u64_radix("ff8800", 16) ?? 0
+    let red = color >> 16
+    let green = (color >> 8) & 0xff
+    let blue = color & 0xff
+    std.sys.Stdio.write_out("$red $green $blue\n")?
+}

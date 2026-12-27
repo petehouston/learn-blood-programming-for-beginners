@@ -1,0 +1,7 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let a: Vec<u64> = [1, 2, 3]
+    let b: Vec<u64> = [1, 2]
+    std.sys.Stdio.write_out("${a == b}\n")?
+    b.push(3)
+    std.sys.Stdio.write_out("${a == b}\n")?
+}

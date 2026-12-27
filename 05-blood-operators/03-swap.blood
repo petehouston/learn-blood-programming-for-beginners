@@ -1,0 +1,8 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let left: u64 = 1
+    let right: u64 = 2
+    let (a, b) = (right, left)
+    left = a
+    right = b
+    std.sys.Stdio.write_out("left is $left, right is $right\n")?
+}

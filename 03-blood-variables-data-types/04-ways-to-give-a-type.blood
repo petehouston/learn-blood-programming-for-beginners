@@ -1,0 +1,10 @@
+fn birthday(age: u8) -> u8 { age + 1 }
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let with_type: i64 = -5
+    let with_suffix = 34u8
+    let from_use = 34
+    let next = birthday(from_use)
+    let copied = with_type
+    std.sys.Stdio.write_out("$with_type $with_suffix $next $copied\n")?
+}

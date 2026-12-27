@@ -1,0 +1,16 @@
+fn dollars(cents: u64) -> str {
+    let rest = cents % 100
+    let zero = if rest < 10 { "0" } else { "" }
+    "$$${cents / 100}.$zero$rest"
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let bill: u64 = 8450
+    let people: u64 = 3
+    let tip = bill * 18 / 100
+    let total = bill + tip
+    let share = total / people
+    let left_over = total % people
+    std.sys.Stdio.write_out("tip ${dollars(tip)}, total ${dollars(total)}\n")?
+    std.sys.Stdio.write_out("each pays ${dollars(share)}, $left_over cents are left\n")?
+}

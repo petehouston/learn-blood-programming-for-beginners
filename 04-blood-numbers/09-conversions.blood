@@ -1,0 +1,13 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let count: u64 = 4
+    let change: i64 = -1
+    std.sys.Stdio.write_out("${count.to_i64() + change}\n")?
+
+    let total: u64 = 10
+    std.sys.Stdio.write_out("${total.to_f64() / 4.0}\n")?
+    std.sys.Stdio.write_out("${(3.99f64).to_i64()}\n")?
+
+    std.sys.Stdio.write_out("${change.to_u64()}\n")?
+    std.sys.Stdio.write_out("${300u64.to_u8()}\n")?
+    std.sys.Stdio.write_out("${std.num.clamp(300u64, 0, 255).to_u8()}\n")?
+}

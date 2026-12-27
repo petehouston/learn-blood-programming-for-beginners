@@ -1,0 +1,11 @@
+fn check(label: str, result: bool) -> bool needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln("checking $label")
+    result
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let open = check("the door", false) && check("the light", true)
+    std.sys.Stdio.eprintln("open: $open")
+    let alarm = check("the smoke", true) || check("the heat", true)
+    std.sys.Stdio.eprintln("alarm: $alarm, quiet: ${!alarm}")
+}

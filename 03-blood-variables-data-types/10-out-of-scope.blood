@@ -1,0 +1,8 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let price: u64 = 80
+    if price > 50 {
+        let discount: u64 = 10
+        price -= discount
+    }
+    std.sys.Stdio.write_out("$price after a discount of $discount\n")?
+}

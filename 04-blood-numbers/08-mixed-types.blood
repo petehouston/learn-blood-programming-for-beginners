@@ -1,0 +1,5 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let count: u64 = 4
+    let change: i64 = -1
+    std.sys.Stdio.write_out("${count + change}\n")?
+}

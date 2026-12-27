@@ -1,0 +1,8 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let missing: Option<u64> = .None
+    let five: Option<u64> = .Some(5)
+    std.sys.Stdio.write_out("${2 + 3 * 4u64} ${(2 + 3) * 4u64}\n")?
+    std.sys.Stdio.write_out("${-3i64 * 2} ${10u64 - 4 - 3}\n")?
+    std.sys.Stdio.write_out("${five ?? 0 + 1} ${(five ?? 0) + 1}\n")?
+    std.sys.Stdio.write_out("${missing ?? 0 + 1} ${(missing ?? 0) + 1}\n")?
+}

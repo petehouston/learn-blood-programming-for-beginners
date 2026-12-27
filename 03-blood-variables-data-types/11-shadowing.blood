@@ -1,0 +1,10 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let width = "120"
+    let width = std.num.parse_u64(width) ?? 0
+    std.sys.Stdio.write_out("${width * 2}\n")?
+    {
+        let width = "hidden"
+        std.sys.Stdio.write_out("$width\n")?
+    }
+    std.sys.Stdio.write_out("$width\n")?
+}

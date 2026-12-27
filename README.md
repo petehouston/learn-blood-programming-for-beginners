@@ -34,6 +34,9 @@ Each folder has a README with the command and the output of every example. A few
 |---|---|---|---|
 | 1 | [How to Install Blood and Run Your First Program](https://blog.petehouston.com/posts/install-blood-first-program) | [`01-install-blood-first-program`](01-install-blood-first-program) | Install, blood new, run, test, check, build, single files |
 | 2 | [Basic Syntax of Blood](https://blog.petehouston.com/posts/blood-basic-syntax) | [`02-blood-basic-syntax`](02-blood-basic-syntax) | main, printing, comments, blocks, namespaces, naming |
+| 3 | [Variables and Data Types in Blood](https://blog.petehouston.com/posts/blood-variables-data-types) | [`03-blood-variables-data-types`](03-blood-variables-data-types) | let, type inference, basic types, tuples, constants, scope |
+| 4 | [How to Use Numbers in Blood](https://blog.petehouston.com/posts/blood-numbers) | [`04-blood-numbers`](04-blood-numbers) | Integers, floats, overflow, conversions, rounding, parsing |
+| 5 | [How to Use Operators in Blood](https://blog.petehouston.com/posts/blood-operators) | [`05-blood-operators`](05-blood-operators) | Arithmetic, comparison, logic, bits, ?, ??, precedence |
 
 ## Having a question?
 

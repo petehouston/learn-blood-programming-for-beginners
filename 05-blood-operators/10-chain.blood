@@ -1,0 +1,9 @@
+fn setting(name: str) -> Option<str> {
+    if name == "theme" { .Some("dark") } else { .None }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let theme = setting("user.theme") ?? setting("theme") ?? "light"
+    let font = setting("user.font") ?? setting("font") ?? "serif"
+    std.sys.Stdio.write_out("$theme $font\n")?
+}

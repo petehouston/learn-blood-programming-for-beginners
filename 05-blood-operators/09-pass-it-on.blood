@@ -1,0 +1,8 @@
+fn double(text: str) -> u64 fails { std.Malformed, std.Overflow } {
+    std.num.parse_u64(text)? * 2
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${double("21") ?? 0}\n")?
+    std.sys.Stdio.write_out("${double("x") ?? 0}\n")?
+}

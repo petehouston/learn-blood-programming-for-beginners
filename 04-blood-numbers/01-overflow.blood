@@ -1,0 +1,6 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let level: u8 = 250
+    std.sys.Stdio.write_out("before: $level\n")?
+    level += 10
+    std.sys.Stdio.write_out("after: $level\n")?
+}

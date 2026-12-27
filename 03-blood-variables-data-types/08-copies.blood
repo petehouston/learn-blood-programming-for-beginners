@@ -1,0 +1,11 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let a: u64 = 1
+    let b = a
+    b += 10
+    std.sys.Stdio.write_out("a is $a, b is $b\n")?
+
+    let first = "Ana"
+    let second = first.clone()
+    second.push(" Lee")
+    std.sys.Stdio.write_out("$first and $second\n")?
+}

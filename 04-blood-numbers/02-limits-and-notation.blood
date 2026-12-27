@@ -1,0 +1,8 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("i32: ${std.i32.MIN} to ${std.i32.MAX}\n")?
+    let million: u64 = 1_000_000
+    let hex: u64 = 0xff
+    let binary: u64 = 0b1010
+    let letter: u8 = 'A'
+    std.sys.Stdio.write_out("$million $hex $binary $letter\n")?
+}

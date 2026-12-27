@@ -1,0 +1,7 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let found: Option<u64> = .Some(7)
+    std.sys.Stdio.write_out("${found is .Some(_)}\n")?
+    if found is .Some(n) && n > 5 {
+        std.sys.Stdio.write_out("found $n\n")?
+    }
+}

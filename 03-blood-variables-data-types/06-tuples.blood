@@ -1,0 +1,14 @@
+fn min_max(a: i64, b: i64) -> (i64, i64) {
+    if a < b { (a, b) } else { (b, a) }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let person: (str, u64) = ("Leo", 41)
+    std.sys.Stdio.write_out("${person.0} is ${person.1}\n")?
+
+    person.1 = 42
+    std.sys.Stdio.write_out("${person.0} is ${person.1}\n")?
+
+    let (low, high) = min_max(9, 4)
+    std.sys.Stdio.write_out("from $low to $high\n")?
+}

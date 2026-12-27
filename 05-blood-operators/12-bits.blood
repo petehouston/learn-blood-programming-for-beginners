@@ -1,0 +1,15 @@
+const READ: u8 = 0b001
+const WRITE: u8 = 0b010
+const DELETE: u8 = 0b100
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let rights = READ | DELETE
+    std.sys.Stdio.write_out("rights: $rights\n")?
+    std.sys.Stdio.write_out("may write: ${rights & WRITE != 0}\n")?
+    std.sys.Stdio.write_out("may delete: ${rights & DELETE != 0}\n")?
+    rights ^= DELETE
+    std.sys.Stdio.write_out("after the switch: $rights\n")?
+
+    let one: u64 = 1
+    std.sys.Stdio.write_out("${one << 4} ${200u64 >> 3} ${~0u8}\n")?
+}

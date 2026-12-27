@@ -1,0 +1,8 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let inputs: Vec<str> = ["42", " 42", "4.2", "-3", "ten"]
+    for text in inputs {
+        let n = std.num.parse_i64(text) ?? 0
+        let x = std.num.parse_f64(text) ?? 0.0
+        std.sys.Stdio.write_out("'$text': $n and $x\n")?
+    }
+}

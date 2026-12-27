@@ -1,0 +1,7 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let sum: f64 = 0.1 + 0.2
+    std.sys.Stdio.write_out("$sum\n")?
+    std.sys.Stdio.write_out("${sum == 0.3}\n")?
+    std.sys.Stdio.write_out("${(sum - 0.3).abs() < 0.000001}\n")?
+    std.sys.Stdio.write_out("${1.0f64 / 0.0}\n")?
+}

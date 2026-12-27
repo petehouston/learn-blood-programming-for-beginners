@@ -1,0 +1,10 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let radius: f64 = 2.5
+    let area = std.f64.PI * radius * radius
+    std.sys.Stdio.write_out("area: $area\n")?
+    std.sys.Stdio.write_out("rounded: ${std.text.fmt_f64_fixed(area, 2)}\n")?
+
+    let x: f64 = 7.6
+    std.sys.Stdio.write_out("${x.floor()} ${x.ceil()} ${x.round()} ${x.trunc()}\n")?
+    std.sys.Stdio.write_out("${(16.0f64).sqrt()} ${std.f64.pow(2.0, 10.0)}\n")?
+}
