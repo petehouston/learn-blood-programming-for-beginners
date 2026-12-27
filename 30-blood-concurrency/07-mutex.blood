@@ -1,0 +1,15 @@
+pub fn main() needs { std.sys.Stdio } {
+    provide { std.tasks.PoolTasks } {
+        let words: Vec<str> = ["red", "blue", "red", "green", "red", "blue"]
+        let counts: std.sync.Mutex<Map<str, u64>> = std.sync.Mutex.new(Map.new())
+        std.tasks.par_for(words) { word =>
+            counts.with { mut map =>
+                let old = map.get_cloned(word) ?? 0
+                map.insert(word.clone(), old + 1)
+            }
+        }
+        let result = std.sync.Mutex.into_inner(move counts)
+        std.sys.Stdio.eprintln("red: ${result.get_cloned("red") ?? 0}")
+        std.sys.Stdio.eprintln("blue: ${result.get_cloned("blue") ?? 0}")
+    }
+}

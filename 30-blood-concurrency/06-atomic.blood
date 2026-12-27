@@ -1,0 +1,10 @@
+pub fn main() needs { std.sys.Stdio } {
+    provide { std.tasks.PoolTasks } {
+        let numbers: Vec<u64> = [n for n in 1..1001]
+        let hits: std.sync.Atomic<u64> = std.sync.Atomic.new(0u64)
+        std.tasks.par_for(numbers) { n =>
+            if n % 7 == 0 { let _before = hits.fetch_add(1, .Relaxed) }
+        }
+        std.sys.Stdio.eprintln("${hits.load(.SeqCst)} numbers can be divided by 7")
+    }
+}

@@ -1,0 +1,18 @@
+pub fn main() needs { std.sys.Stdio } {
+    provide { std.tasks.PoolTasks } {
+        let orders: std.sync.Channel<str> = std.sync.Channel.new(2)
+        scope {
+            let waiter = fork {
+                for dish in ["soup", "fish", "cake"] {
+                    let _sent = orders.send("one $dish")
+                }
+                std.sync.Channel.close(orders)
+            }
+            while (try orders.recv()) is .Ok(order) {
+                std.sys.Stdio.eprintln("cooking $order")
+            }
+            waiter.join_ok()
+        }
+        std.sync.Channel.release(move orders)
+    }
+}

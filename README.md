@@ -61,6 +61,7 @@ Each folder has a README with the command and the output of every example. A few
 | 27 | [How to Manage Packages in Blood](https://blog.petehouston.com/posts/manage-blood-packages) | [`27-manage-blood-packages`](27-manage-blood-packages) | blood pkg, package.blood, lock file, caps, workspaces |
 | 28 | [How to Write Unit Tests in Blood](https://blog.petehouston.com/posts/blood-unit-tests) | [`28-blood-unit-tests`](28-blood-unit-tests) | test, assert, failing tests, tables, test layers, blood test |
 | 29 | [How to Write Property Tests in Blood](https://blog.petehouston.com/posts/blood-property-tests) | [`29-blood-property-tests`](29-blood-property-tests) | verify.property, random input, shrinking, replay, comparing two versions |
+| 30 | [How to Run Code Concurrently in Blood](https://blog.petehouston.com/posts/blood-concurrency) | [`30-blood-concurrency`](30-blood-concurrency) | PoolTasks, scope, fork, all, race, timeouts, par_map, Mutex, Atomic, channels |
 
 ## Having a question?
 

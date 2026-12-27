@@ -1,0 +1,10 @@
+pub fn main() needs { std.sys.Stdio } {
+    provide { std.tasks.PoolTasks } {
+        let visitors: u64 = 0
+        scope {
+            fork { visitors += 1 }
+            fork { visitors += 1 }
+        }
+        std.sys.Stdio.eprintln("$visitors")
+    }
+}

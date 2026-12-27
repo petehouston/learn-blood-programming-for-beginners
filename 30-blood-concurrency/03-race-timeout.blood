@@ -1,0 +1,16 @@
+fn ask(server: str, ms: i64) -> str needs { std.tasks.Tasks } fails { std.tasks.Cancelled } {
+    std.tasks.sleep(std.time.millis(ms))?
+    "answer from $server"
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.tasks.Cancelled } {
+    provide { std.tasks.PoolTasks } {
+        let first = race { ask("Paris", 400)?, ask("Oslo", 20)? }
+        std.sys.Stdio.eprintln(first)
+
+        let answer: Option<str> = try {
+            with_timeout(std.time.millis(50)) { ask("the moon", 3000)? }
+        }
+        std.sys.Stdio.eprintln(answer ?? "that takes too long")
+    }
+}

@@ -1,0 +1,18 @@
+fn prepare(name: str, ms: i64) -> str needs { std.tasks.Tasks } {
+    let _done = try std.tasks.sleep(std.time.millis(ms))
+    "$name is ready"
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Clock } {
+    provide { std.tasks.PoolTasks } {
+        let start = std.sys.Clock.now()
+        scope {
+            let tea = fork { prepare("tea", 200) }
+            let cake = fork { prepare("cake", 300) }
+            std.sys.Stdio.eprintln(tea.join_ok())
+            std.sys.Stdio.eprintln(cake.join_ok())
+        }
+        let ms = (std.sys.Clock.now() - start) / 1_000_000
+        std.sys.Stdio.eprintln("less than 450 ms: ${ms < 450}")
+    }
+}

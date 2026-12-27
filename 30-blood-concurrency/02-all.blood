@@ -1,0 +1,21 @@
+struct OddNumber { n: u64 }
+
+fn half(n: u64) -> u64 fails { OddNumber } {
+    if n % 2 == 1 { fail OddNumber { n } }
+    n / 2
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    provide { std.tasks.PoolTasks } {
+        for (x, y) in [(4u64, 10u64), (4, 7)] {
+            let sum = try {
+                let (a, b) = all { half(x)?, half(y)? }
+                a + b
+            }
+            match sum {
+                .Ok(n) => std.sys.Stdio.eprintln("the halves make $n"),
+                .Err(e) => std.sys.Stdio.eprintln("${e.n} can't be halved"),
+            }
+        }
+    }
+}

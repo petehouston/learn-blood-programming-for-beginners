@@ -1,0 +1,25 @@
+fn is_prime(n: u64) -> bool {
+    if n < 2 { return false }
+    let d: u64 = 2
+    while d * d <= n {
+        if n % d == 0 { return false }
+        d += 1
+    }
+    true
+}
+
+fn count(from: u64, to: u64) -> u64 {
+    let found: u64 = 0
+    for n in from..to { if is_prime(n) { found += 1 } }
+    found
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    provide { std.tasks.PoolTasks } {
+        let starts: Vec<u64> = [i * 100_000 for i in 0..40]
+        let parts = std.tasks.par_map(starts) { s => count(s, s + 100_000) }
+        let total: u64 = 0
+        for p in parts { total += p }
+        std.sys.Stdio.eprintln("$total primes in ${parts.len()} pieces")
+    }
+}
