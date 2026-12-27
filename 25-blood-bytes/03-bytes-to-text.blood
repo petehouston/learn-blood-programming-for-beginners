@@ -1,0 +1,8 @@
+pub fn main() needs { std.sys.Stdio } {
+    let good: Vec<u8> = [116, 104, 195, 169]
+    let bad: Vec<u8> = [116, 104, 195]
+    std.sys.Stdio.eprintln("${good.to_str() ?? "not a text"}")
+    std.sys.Stdio.eprintln("${bad.to_str() ?? "not a text"}")
+    let repaired = std.text.from_utf8_lossy(bad)
+    std.sys.Stdio.eprintln("${repaired.starts_with("th")}, ${std.text.char_count(repaired)} characters")
+}

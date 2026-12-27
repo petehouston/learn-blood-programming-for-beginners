@@ -1,0 +1,8 @@
+namespace shop.tools.list
+
+pub fn main() needs { std.sys.Stdio } {
+    let items: Vec<(str, u64)> = [("tea", 250), ("cake", 420), ("juice", 305)]
+    for (name, cents) in items {
+        std.sys.Stdio.eprintln("$name: ${shop.prices.text(shop.prices.final_price(cents))}")
+    }
+}

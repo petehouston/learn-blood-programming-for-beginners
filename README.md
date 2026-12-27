@@ -56,6 +56,8 @@ Each folder has a README with the command and the output of every example. A few
 | 22 | [How to Use Derive in Blood](https://blog.petehouston.com/posts/blood-derive) | [`22-blood-derive`](22-blood-derive) | Show, Eq, Ord, Hash, Default, Copy, Json, hiding a field |
 | 23 | [How to Use Contracts in Blood](https://blog.petehouston.com/posts/blood-contracts) | [`23-blood-contracts`](23-blood-contracts) | requires, ensures, assert, types with a where rule |
 | 24 | [How Services Work in Blood](https://blog.petehouston.com/posts/blood-services) | [`24-blood-services`](24-blood-services) | needs, provide, own services, layers, fake clock and environment |
+| 25 | [How to Work With Bytes in Blood](https://blog.petehouston.com/posts/blood-bytes) | [`25-blood-bytes`](25-blood-bytes) | u8, slices, Bytes, UTF-8, hex, binary formats |
+| 26 | [How to Organize Blood Code With Namespaces](https://blog.petehouston.com/posts/blood-namespaces) | [`26-blood-namespaces`](26-blood-namespaces) | namespace, pub, priv, several files, several programs |
 
 ## Having a question?
 

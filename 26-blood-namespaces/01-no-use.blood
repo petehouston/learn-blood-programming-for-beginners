@@ -1,0 +1,5 @@
+use shop.prices
+
+pub fn main() needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln(prices.text(500))
+}

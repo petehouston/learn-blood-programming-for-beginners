@@ -1,0 +1,15 @@
+fn describe(data: [u8]) -> Option<str> {
+    let r = std.bytes.Reader.new(data)
+    let kind = r.take(4)?
+    let version = r.u8()?
+    let small = r.u16_be()?
+    let large = r.u32_le()?
+    let name = std.text.from_utf8_lossy(kind)
+    .Some("$name, version $version, $small and $large, ${r.remaining()} bytes left")
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let data: Vec<u8> = b"LOG1\x07\x01\xf4\xf4\x01\x00\x00!!"
+    std.sys.Stdio.eprintln(describe(data) ?? "too short")
+    std.sys.Stdio.eprintln(describe(data[0..6]) ?? "too short")
+}

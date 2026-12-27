@@ -1,0 +1,29 @@
+struct Size { width: u32, height: u32 }
+
+const PNG: [u8; 8] = b"\x89PNG\r\n\x1a\n"
+
+fn png_size(data: [u8]) -> Option<Size> {
+    if data.len() < 24 || data[0..8] != PNG[..] { return .None }
+    .Some(Size {
+        width: std.bytes.load_u32_be(data, 16),
+        height: std.bytes.load_u32_be(data, 20),
+    })
+}
+
+fn sample() -> Vec<u8> {
+    let out = std.bytes.Bytes.new()
+    out.push_bytes(PNG)
+    out.push_u32_be(13)
+    out.push_str("IHDR")
+    out.push_u32_be(640)
+    out.push_u32_be(480)
+    out.into_vec()
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    match png_size(sample()) {
+        .Some(s) => std.sys.Stdio.eprintln("${s.width} x ${s.height}"),
+        .None => std.sys.Stdio.eprintln("not a PNG"),
+    }
+    std.sys.Stdio.eprintln("${png_size("just a text") is .None}")
+}

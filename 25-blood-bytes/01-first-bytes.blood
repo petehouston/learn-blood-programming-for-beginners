@@ -1,0 +1,7 @@
+pub fn main() needs { std.sys.Stdio } {
+    let data: Vec<u8> = [72, 105, 33]
+    let same: Vec<u8> = b"Hi!"
+    std.sys.Stdio.eprintln("$data ${data == same}")
+    std.sys.Stdio.eprintln("${data.to_str() ?? "?"}")
+    std.sys.Stdio.eprintln(std.text.to_hex(data))
+}

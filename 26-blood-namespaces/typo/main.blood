@@ -1,0 +1,5 @@
+namespace shop
+
+pub fn main() needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln(shop.price.text(500))
+}

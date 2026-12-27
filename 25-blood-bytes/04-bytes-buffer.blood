@@ -1,0 +1,9 @@
+pub fn main() needs { std.sys.Stdio } {
+    let out = std.bytes.Bytes.new()
+    out.push_str("LOG1")
+    out.push_byte(7)
+    out.push_u16_be(500)
+    out.push_u32_le(500)
+    std.sys.Stdio.eprintln("${out.len()} bytes")
+    std.sys.Stdio.eprintln(std.text.to_hex(out.view_of().to_vec()))
+}

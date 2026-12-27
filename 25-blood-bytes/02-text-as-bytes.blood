@@ -1,0 +1,11 @@
+fn show(bytes: [u8]) needs { std.sys.Stdio } {
+    let parts: Vec<str> = []
+    for b in bytes { parts.push("$b") }
+    std.sys.Stdio.eprintln("${bytes.len()} bytes: ${std.text.join(parts, " ")}")
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    show("tea")
+    show("thé")
+    show(b"\x00\xff\n")
+}

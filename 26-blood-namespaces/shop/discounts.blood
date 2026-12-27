@@ -1,0 +1,5 @@
+namespace shop.prices
+
+pub fn with_discount(cents: u64, percent: u64) -> u64 requires percent <= 100 {
+    add_tax(cents - cents * percent / 100)
+}

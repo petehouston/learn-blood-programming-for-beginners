@@ -1,0 +1,6 @@
+namespace shop
+
+pub fn main() needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln(prices.text(prices.final_price(1000)))
+    std.sys.Stdio.eprintln(prices.text(prices.with_discount(1000, 10)))
+}
