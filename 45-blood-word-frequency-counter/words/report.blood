@@ -1,0 +1,37 @@
+namespace words.report
+
+pub struct Entry { word: str, count: u64 }
+
+pub fn top(counts: Map<str, u64>, limit: u64) -> Vec<Entry> {
+    let entries: Vec<Entry> = []
+    for (word, count) in counts.entries() { entries.push(Entry { word: word.clone(), count }) }
+    entries.sort_by { a, b => b.count.cmp(a.count).then(a.word.cmp(b.word)) }
+    entries.truncate(limit)
+    entries
+}
+
+pub fn chart(entries: Vec<Entry>, width: u64) -> str {
+    if entries.is_empty() { return "no words\n" }
+    let longest: u64 = 0
+    for e in entries { longest = std.num.max(longest, std.text.char_count(e.word)) }
+    let most = entries[0].count
+    let out = ""
+    for e in entries {
+        let space = " ".repeat(longest - std.text.char_count(e.word))
+        let bar = "#".repeat(std.num.max(e.count * width / most, 1))
+        out.push("${e.word}$space  $bar ${e.count}\n")
+    }
+    out
+}
+
+test "sorts by count, then by word" {
+    let best = top(words.count.count("b a c a b d"), 3)
+    assert [e.word.clone() for e in best] == ["a", "b", "c"]
+    assert best[0].count == 2
+}
+
+test "draws bars" {
+    let entries: Vec<Entry> = [Entry { word: "tea", count: 10 }, Entry { word: "a", count: 1 }]
+    assert chart(entries, 20) == "tea  #################### 10\na    ## 1\n"
+    assert chart([], 20) == "no words\n"
+}

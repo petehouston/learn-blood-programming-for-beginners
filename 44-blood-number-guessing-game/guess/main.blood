@@ -1,0 +1,57 @@
+namespace guess
+
+const BEST_FILE: str = "best.txt"
+
+fn ask(mut input: std.io.StdinLineReader, question: str) -> Option<str> needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("$question ")?
+    input.next_line() ?? .None
+}
+
+fn play(mut input: std.io.StdinLineReader, secret: u64) -> Option<u64> needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let current = game.Game.new(secret)
+    while ask(mut input, "Your guess?")? is .Some(line) {
+        let number: Option<u64> = try std.text.parse_u64(line.trim())
+        let .Some(n) = number else {
+            std.sys.Stdio.write_out("That's not a number.\n")?
+            continue
+        }
+        match current.guess(n) {
+            .TooLow => std.sys.Stdio.write_out("Too low.\n")?,
+            .TooHigh => std.sys.Stdio.write_out("Too high.\n")?,
+            .Found => return .Some(current.tries),
+        }
+    }
+    .None
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Fs, std.sys.Random } fails { std.sys.IoError, std.os.Errno } {
+    let input = std.io.StdinLineReader.new(.{})
+    std.sys.Stdio.write_out("I'm thinking of a number from 1 to ${game.HIGHEST}.\n")?
+    let .Some(tries) = play(mut input, secret.pick(game.HIGHEST)?)? else {
+        std.sys.Stdio.write_out("\nGiving up? See you next time!\n")?
+        return
+    }
+    std.sys.Stdio.write_out("${game.praise(tries)}\n")?
+    if best.update(BEST_FILE, tries)? {
+        std.sys.Stdio.write_out("That's a new record!\n")?
+    } else if best.load(BEST_FILE) is .Some(record) {
+        std.sys.Stdio.write_out("The record is $record.\n")?
+    }
+}
+
+test "a round with a typo in the middle" {
+    provide { std.sys.Stdio.Capture } {
+        std.sys.Stdio.Capture.feed_text("50\nforty\n42\n")
+        let input = std.io.StdinLineReader.new(.{})
+        assert play(mut input, 42)? == .Some(2)
+        assert std.sys.Stdio.Capture.stdout_text()?.contains("That's not a number.")
+    }
+}
+
+test "the player leaves" {
+    provide { std.sys.Stdio.Capture } {
+        std.sys.Stdio.Capture.feed_text("50\n")
+        let input = std.io.StdinLineReader.new(.{})
+        assert play(mut input, 42)? is .None
+    }
+}

@@ -1,0 +1,56 @@
+namespace guess.game
+
+pub const HIGHEST: u64 = 100
+
+@derive(Eq, Show, Copy)
+pub enum Hint { TooLow, TooHigh, Found }
+
+pub struct Game { secret: u64, tries: u64 = 0 }
+
+pub fn Game.new(secret: u64) -> Game
+requires secret >= 1
+requires secret <= HIGHEST
+{
+    Game { secret }
+}
+
+pub fn Game.guess(mut g: Game, number: u64) -> Hint {
+    g.tries += 1
+    if number < g.secret { Hint.TooLow }
+    else if number > g.secret { Hint.TooHigh }
+    else { Hint.Found }
+}
+
+pub fn praise(tries: u64) -> str {
+    match tries {
+        1 => "Incredible! Can you read my mind?",
+        n if n <= 5 => "Very good, only $n guesses.",
+        n if n <= 7 => "$n guesses. That's how it's done.",
+        n => "$n guesses. There's a trick to it, think about it.",
+    }
+}
+
+test "hints lead to the secret" {
+    let g = Game.new(42)
+    assert g.guess(50) == Hint.TooHigh
+    assert g.guess(25) == Hint.TooLow
+    assert g.guess(42) == Hint.Found
+    assert g.tries == 3
+}
+
+test "seven guesses are always enough" {
+    for secret in 1..HIGHEST + 1 {
+        let g = Game.new(secret)
+        let low: u64 = 1
+        let high = HIGHEST
+        loop {
+            let middle = (low + high) / 2
+            match g.guess(middle) {
+                .TooLow => { low = middle + 1 },
+                .TooHigh => { high = middle - 1 },
+                .Found => { break },
+            }
+        }
+        assert g.tries <= 7
+    }
+}

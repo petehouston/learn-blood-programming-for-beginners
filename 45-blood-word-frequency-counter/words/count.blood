@@ -1,0 +1,48 @@
+namespace words.count
+
+pub fn split(text: str) -> Vec<str> {
+    let found: Vec<str> = []
+    let word = ""
+    for c in text.chars() {
+        if std.text.is_alphabetic(c) || (c == '\'' && !word.is_empty()) {
+            word.push_char(std.text.lower_char(c))
+        } else if !word.is_empty() {
+            found.push(finish(word))
+            word = ""
+        }
+    }
+    if !word.is_empty() { found.push(finish(word)) }
+    found
+}
+
+/// Removes apostrophes at the end, as in: the 'best' tea
+priv fn finish(word: str) -> str {
+    let end = word.len()
+    while end > 0 && word[0..end].ends_with("'") { end -= 1 }
+    word[0..end].clone()
+}
+
+pub fn count(text: str) -> Map<str, u64> {
+    let counts: Map<str, u64> = Map.new()
+    for word in split(text) { add(mut counts, word, 1) }
+    counts
+}
+
+pub fn add(mut counts: Map<str, u64>, word: str, n: u64) {
+    let old = counts.get_cloned(word) ?? 0
+    counts.insert(word.clone(), old + n)
+}
+
+test "finds the words" {
+    assert split("Tea, tea... and CAKE!") == ["tea", "tea", "and", "cake"]
+    assert split("I don't like the 'best' tea") == ["i", "don't", "like", "the", "best", "tea"]
+    assert split("Déjà vu in 2027") == ["déjà", "vu", "in"]
+    assert split(" \n ").is_empty()
+}
+
+test "counts the words" {
+    let counts = count("one two two three three three")
+    assert counts.get_cloned("three") == .Some(3)
+    assert counts.get_cloned("one") == .Some(1)
+    assert counts.get_cloned("four") is .None
+}

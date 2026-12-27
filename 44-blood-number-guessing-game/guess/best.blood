@@ -1,0 +1,26 @@
+namespace guess.best
+
+pub fn load(path: str) -> Option<u64> needs { std.sys.Fs } {
+    let text = std.sys.Fs.read_text(path) ?? ""
+    try std.text.parse_u64(text.trim())
+}
+
+/// Saves the result if it's better than the old one, and says whether it was.
+pub fn update(path: str, tries: u64) -> bool needs { std.sys.Fs } fails { std.sys.IoError } {
+    if load(path) is .Some(old) && old <= tries { return false }
+    std.sys.Fs.write_atomic(path, "$tries\n")?
+    true
+}
+
+test "only better results are saved" {
+    provide { std.sys.MemFs } {
+        assert load("/best") is .None
+        assert update("/best", 6)?
+        assert !update("/best", 8)?
+        assert !update("/best", 6)?
+        assert update("/best", 4)?
+        assert load("/best") == .Some(4)
+        std.sys.write_text("/best", "banana")?
+        assert load("/best") is .None
+    }
+}

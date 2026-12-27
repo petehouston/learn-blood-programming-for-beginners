@@ -1,0 +1,48 @@
+namespace words
+
+@derive(cli.Command)
+@cli.Command(name: "words", about: "Count the words in text files")
+pub struct Options {
+    @cli.Command(positional: true, help: "Files to read")
+    files: Vec<str>,
+    @cli.Command(short: "t", help: "How many words to show", default: "10")
+    top: u64,
+    @cli.Command(short: "m", help: "Ignore shorter words", default: "1")
+    min: u64,
+}
+
+fn count_file(path: str) -> Option<Map<str, u64>> needs { std.sys.Fs } {
+    let text: Option<str> = try std.sys.Fs.read_text(path)
+    match text {
+        .Some(t) => .Some(count.count(t)),
+        .None => .None,
+    }
+}
+
+fn run(options: Options) -> u8 needs { std.sys.Stdio, std.sys.Fs, std.tasks.Tasks } fails { std.sys.IoError } {
+    let results = std.tasks.par_map(options.files) { path => count_file(path) }
+    let total: Map<str, u64> = Map.new()
+    let failed = false
+    for i in 0..results.len() {
+        if results[i] is .Some(counts) {
+            for (word, n) in counts.entries() {
+                if std.text.char_count(word) >= options.min { count.add(mut total, word, n) }
+            }
+        } else {
+            std.sys.Stdio.eprintln("can't read ${options.files[i]}")
+            failed = true
+        }
+    }
+    std.sys.Stdio.write_out(report.chart(report.top(total, options.top), 30))?
+    if failed { 1 } else { 0 }
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Fs } {
+    try {
+        let options = cli.parse<Options>(std.os.args())?
+        provide { std.tasks.PoolTasks } { run(options)? }
+    } catch {
+        std.sys.IoError { .. } => 1,
+        usage => cli.report(usage),
+    }
+}

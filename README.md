@@ -75,6 +75,8 @@ Each folder has a README with the command and the output of every example. A few
 | 41 | [How to Call C Code From Blood](https://blog.petehouston.com/posts/call-c-from-blood) | [`41-call-c-from-blood`](41-call-c-from-blood) | extern service, ffi, arrays, text, exporting functions |
 | 42 | [How to Compile Blood to WebAssembly](https://blog.petehouston.com/posts/blood-webassembly) | [`42-blood-webassembly`](42-blood-webassembly) | wasm32 targets, WASI, exports, memory, a page in the browser |
 | 43 | [Common Blood Errors and How to Fix Them](https://blog.petehouston.com/posts/common-blood-errors) | [`43-common-blood-errors`](43-common-blood-errors) | Compiler messages and traps, explained with examples |
+| 44 | [How to Build a Number Guessing Game in Blood](https://blog.petehouston.com/posts/blood-number-guessing-game) | [`44-blood-number-guessing-game`](44-blood-number-guessing-game) | A complete project: random numbers, input, files, tests |
+| 45 | [Build a Word Frequency Counter in Blood](https://blog.petehouston.com/posts/blood-word-frequency-counter) | [`45-blood-word-frequency-counter`](45-blood-word-frequency-counter) | A complete project: text, maps, sorting, arguments, tasks |
 
 ## Having a question?
 
