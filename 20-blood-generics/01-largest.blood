@@ -1,0 +1,17 @@
+fn largest<T: Ord + Clone>(items: [T]) -> Option<T> {
+    if items.is_empty() { return .None }
+    let best = items[0].clone()
+    for item in items {
+        if item > best { best = item.clone() }
+    }
+    .Some(best)
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let ages: Vec<u64> = [34, 71, 12]
+    let names: Vec<str> = ["Leo", "Tom", "Ana"]
+    let temperatures: Vec<i64> = [-4, -11, -2]
+    std.sys.Stdio.eprintln("${largest(ages) ?? 0}")
+    std.sys.Stdio.eprintln("${largest(names) ?? "nobody"}")
+    std.sys.Stdio.eprintln("${largest(temperatures) ?? 0}")
+}

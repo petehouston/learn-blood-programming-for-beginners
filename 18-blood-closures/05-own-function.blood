@@ -1,0 +1,17 @@
+fn count_days(temperatures: Vec<i64>, matches: i64 -> bool) -> u64 {
+    let count: u64 = 0
+    for t in temperatures {
+        if matches(t) { count += 1 }
+    }
+    count
+}
+
+fn combine(a: u64, b: u64, how: (u64, u64) -> u64) -> u64 { how(a, b) }
+
+pub fn main() needs { std.sys.Stdio } {
+    let week: Vec<i64> = [-3, 4, 11, 0, -1, 7, 2]
+    let frost = count_days(week) { t => t < 0 }
+    let mild = count_days(week) { t => t >= 4 && t <= 12 }
+    std.sys.Stdio.eprintln("$frost days with frost, $mild mild days")
+    std.sys.Stdio.eprintln("${combine(3, 4) { a, b => a * b }}")
+}

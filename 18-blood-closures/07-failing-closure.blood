@@ -1,0 +1,7 @@
+fn times(n: u64, action: u64 -> () fails E) fails E {
+    for i in 0..n { action(i)? }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    times(3) { i => std.sys.Stdio.write_out("round ${i + 1}\n")? }?
+}

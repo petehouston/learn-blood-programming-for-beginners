@@ -1,0 +1,13 @@
+struct Book { title: str, pages: u64 }
+
+pub fn main() needs { std.sys.Stdio } {
+    let books: Vec<Book> = [
+        Book { title: "Dune", pages: 612 },
+        Book { title: "Emma", pages: 474 },
+        Book { title: "Ulysses", pages: 730 },
+    ]
+    books.sort_by { a, b => a.pages.cmp(b.pages) }
+    let long = books.filter { b => b.pages > 500 }
+    let titles = long.map { b => b.title.clone() }
+    std.sys.Stdio.eprintln(std.text.join(titles, ", "))
+}

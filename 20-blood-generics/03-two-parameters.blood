@@ -1,0 +1,15 @@
+struct User { id: u64, name: str }
+
+fn index_by<T: Clone, K: Eq + Hash>(items: [T], key: T -> K) -> Map<K, T> {
+    let result: Map<K, T> = Map.new()
+    for item in items { result.insert(key(item), item.clone()) }
+    result
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let users: Vec<User> = [User { id: 7, name: "Ana" }, User { id: 9, name: "Leo" }]
+    let by_id = index_by(users) { u => u.id }
+    let by_name = index_by(users) { u => u.name.clone() }
+    if by_id.get_view(9) is .Some(u) { std.sys.Stdio.eprintln("9 is ${u.name}") }
+    if by_name.get_view("Ana") is .Some(u) { std.sys.Stdio.eprintln("Ana is ${u.id}") }
+}

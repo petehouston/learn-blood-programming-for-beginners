@@ -1,0 +1,33 @@
+struct Stack<T> { items: Vec<T> = [] }
+
+fn Stack.new<T>() -> Stack<T> { Stack {} }
+
+fn Stack.push<T>(mut s: Stack<T>, move item: T) { s.items.push(move item) }
+
+fn Stack.pop<T>(mut s: Stack<T>) -> Option<T> { s.items.try_pop() }
+
+fn Stack.is_empty<T>(s: Stack<T>) -> bool { s.items.is_empty() }
+
+fn balanced(text: str) -> bool {
+    let open: Stack<str> = Stack.new()
+    for c in text.chars() {
+        let sign = std.text.from_scalar(c)
+        match sign {
+            "(" | "[" => open.push(sign.clone()),
+            ")" => if !(open.pop() is .Some("(")) { return false },
+            "]" => if !(open.pop() is .Some("[")) { return false },
+            _ => (),
+        }
+    }
+    open.is_empty()
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let numbers: Stack<u64> = Stack.new()
+    numbers.push(1)
+    numbers.push(2)
+    std.sys.Stdio.eprintln("${numbers.pop() ?? 0}")
+    for text in ["(a[1] + 2)", "(a[1)]", "((1)"] {
+        std.sys.Stdio.eprintln("$text: ${balanced(text)}")
+    }
+}

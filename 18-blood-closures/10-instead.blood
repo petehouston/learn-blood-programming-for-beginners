@@ -1,0 +1,8 @@
+struct Scale { factor: u64 }
+
+fn Scale.apply(s: Scale, n: u64) -> u64 { n * s.factor }
+
+pub fn main() needs { std.sys.Stdio } {
+    let scales: Vec<Scale> = [Scale { factor: 3 }, Scale { factor: 10 }]
+    for s in scales { std.sys.Stdio.eprintln("${s.apply(5)}") }
+}

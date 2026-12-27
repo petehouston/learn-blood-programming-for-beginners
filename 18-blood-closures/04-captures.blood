@@ -1,0 +1,14 @@
+pub fn main() needs { std.sys.Stdio } {
+    let limit: u64 = 20
+    let prices: Vec<u64> = [12, 30, 7, 25]
+    let cheap = prices.filter { p => p <= limit }
+    std.sys.Stdio.eprintln("${cheap.len()} are affordable")
+
+    let sum: u64 = 0
+    let seen: Vec<str> = []
+    prices.for_each { p =>
+        sum += p
+        seen.push("$p")
+    }
+    std.sys.Stdio.eprintln("${std.text.join(seen, " + ")} = $sum")
+}

@@ -1,0 +1,13 @@
+@derive(Show, Eq)
+struct Pair<A, B> { first: A, second: B }
+
+fn Pair.swap<A, B>(move p: Pair<A, B>) -> Pair<B, A> {
+    let Pair { first, second } = move p
+    Pair { first: second, second: first }
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let p = Pair { first: "width", second: 80u64 }
+    std.sys.Stdio.eprintln("$p")
+    std.sys.Stdio.eprintln("${p.swap()}")
+}

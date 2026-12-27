@@ -1,0 +1,15 @@
+fn section(title: str, body: () -> ()) needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln("== $title ==")
+    body()
+    std.sys.Stdio.eprintln("")
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    section("Guests") { =>
+        std.sys.Stdio.eprintln("Ana and Leo")
+    }
+    section("Menu") { =>
+        std.sys.Stdio.eprintln("soup")
+        std.sys.Stdio.eprintln("cake")
+    }
+}

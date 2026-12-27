@@ -1,0 +1,24 @@
+trait Greeter {
+    fn name(x: Self) -> str;
+    fn greet(x: Self) -> str { "Hello, I'm ${x.name()}." }
+    fn shout(x: Self) -> str { std.text.upper(x.greet()) }
+}
+
+struct Person { name: str }
+struct Robot { id: u64 }
+
+impl Greeter for Person {
+    fn name(p: Person) -> str { p.name.clone() }
+}
+
+impl Greeter for Robot {
+    fn name(r: Robot) -> str { "unit ${r.id}" }
+    fn greet(r: Robot) -> str { "Beep. ${r.name()} is online." }
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let ana = Person { name: "Ana" }
+    let bot = Robot { id: 7 }
+    std.sys.Stdio.eprintln("${ana.greet()} ${ana.shout()}")
+    std.sys.Stdio.eprintln("${bot.greet()} ${bot.shout()}")
+}

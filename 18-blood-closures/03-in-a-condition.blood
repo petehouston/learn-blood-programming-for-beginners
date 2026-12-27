@@ -1,0 +1,8 @@
+pub fn main() needs { std.sys.Stdio } {
+    let ages: Vec<u64> = [34, 12, 51]
+    if ages.any({ a => a < 18 }) {
+        std.sys.Stdio.eprintln("a child is with them")
+    }
+    let adults = ages.count { a => a >= 18 }
+    std.sys.Stdio.eprintln("$adults adults")
+}

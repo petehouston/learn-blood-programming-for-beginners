@@ -1,0 +1,14 @@
+trait Stars { fn stars(x: Self) -> str; }
+
+impl Stars for u64 {
+    fn stars(n: u64) -> str { "*".repeat(n) }
+}
+
+impl Stars for str {
+    fn stars(s: str) -> str { "*".repeat(s.len()) }
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let n: u64 = 4
+    std.sys.Stdio.eprintln("${n.stars()} ${"secret".stars()}")
+}

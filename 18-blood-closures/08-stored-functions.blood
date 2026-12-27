@@ -1,0 +1,23 @@
+struct Command { name: str, run: fn(str) -> str }
+
+fn reverse(text: str) -> str {
+    let out = ""
+    let i = text.len()
+    while i > 0 {
+        i -= 1
+        out.push(text[i..i + 1])
+    }
+    out
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let commands: Vec<Command> = [
+        Command { name: "upper", run: { t => std.text.upper(t) } },
+        Command { name: "reverse", run: reverse },
+        Command { name: "double", run: { t => "$t$t" } },
+    ]
+    for c in commands {
+        let run = c.run
+        std.sys.Stdio.eprintln("${c.name}: ${run("blood")}")
+    }
+}

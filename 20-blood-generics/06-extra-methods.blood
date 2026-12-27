@@ -1,0 +1,21 @@
+struct Stack<T> { items: Vec<T> = [] }
+
+fn Stack.push<T>(mut s: Stack<T>, move item: T) { s.items.push(move item) }
+
+fn Stack.max<T: Ord + Clone>(s: Stack<T>) -> Option<T> {
+    let copy = s.items.clone()
+    copy.sort()
+    copy.try_pop()
+}
+
+fn Stack.sum(s: Stack<u64>) -> u64 {
+    let total: u64 = 0
+    for n in s.items { total += n }
+    total
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let points: Stack<u64> = Stack {}
+    for n in [4u64, 9, 2] { points.push(n) }
+    std.sys.Stdio.eprintln("max ${points.max() ?? 0}, sum ${points.sum()}")
+}

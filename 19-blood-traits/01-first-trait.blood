@@ -1,0 +1,21 @@
+trait Describe {
+    fn describe(x: Self) -> str;
+}
+
+struct Dog { name: str, age: u64 }
+struct Invoice { number: u64, cents: u64 }
+
+impl Describe for Dog {
+    fn describe(d: Dog) -> str { "${d.name}, ${d.age} years old" }
+}
+
+impl Describe for Invoice {
+    fn describe(i: Invoice) -> str { "invoice ${i.number} over ${i.cents / 100} dollars" }
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let rex = Dog { name: "Rex", age: 4 }
+    let bill = Invoice { number: 17, cents: 45000 }
+    std.sys.Stdio.eprintln(rex.describe())
+    std.sys.Stdio.eprintln(bill.describe())
+}

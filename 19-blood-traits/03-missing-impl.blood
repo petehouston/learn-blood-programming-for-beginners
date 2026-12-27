@@ -1,0 +1,15 @@
+trait Shape { fn area(s: Self) -> f64; }
+
+struct Circle { radius: f64 }
+struct Triangle { base: f64, height: f64 }
+
+impl Shape for Circle {
+    fn area(c: Circle) -> f64 { std.f64.PI * c.radius * c.radius }
+}
+
+fn double_area<T: Shape>(shape: T) -> f64 { shape.area() * 2.0 }
+
+pub fn main() needs { std.sys.Stdio } {
+    let t = Triangle { base: 3.0, height: 2.0 }
+    std.sys.Stdio.eprintln("${double_area(t)}")
+}

@@ -1,0 +1,5 @@
+pub fn main() needs { std.sys.Stdio } {
+    let factor: u64 = 3
+    let scale: fn(u64) -> u64 = { n => n * factor }
+    std.sys.Stdio.eprintln("${scale(5)}")
+}

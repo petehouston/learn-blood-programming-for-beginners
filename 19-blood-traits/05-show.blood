@@ -1,0 +1,17 @@
+struct Money { cents: u64 }
+
+impl Show for Money {
+    fn show(m: Money, mut out: str) {
+        let rest = m.cents % 100
+        out.push("${m.cents / 100}.")
+        if rest < 10 { out.push("0") }
+        out.push("$rest dollars")
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let price = Money { cents: 1205 }
+    let prices: Vec<Money> = [Money { cents: 99 }, Money { cents: 350 }]
+    std.sys.Stdio.eprintln("The bike costs $price.")
+    for p in prices { std.sys.Stdio.eprintln("$p") }
+}

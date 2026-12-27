@@ -1,0 +1,16 @@
+fn double(n: u64) -> u64 { n * 2 }
+
+fn show(numbers: Vec<u64>) needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln("$numbers")
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let numbers: Vec<u64> = [1, 2, 3]
+    show(numbers.map { n => n * 2 })
+    show(numbers.map({ n => n * 2 }))
+    show(numbers.map(double))
+    show(numbers.map { n =>
+        let tripled = n * 3
+        tripled + 1
+    })
+}
