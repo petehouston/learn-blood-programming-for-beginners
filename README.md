@@ -65,6 +65,9 @@ Each folder has a README with the command and the output of every example. A few
 | 31 | [How to Debug a Blood Program](https://blog.petehouston.com/posts/debug-blood-programs) | [`31-debug-blood-programs`](31-debug-blood-programs) | traps, backtraces, dbg, assert, gdb |
 | 32 | [How to Lint and Profile Blood Code](https://blog.petehouston.com/posts/lint-profile-blood-code) | [`32-lint-profile-blood-code`](32-lint-profile-blood-code) | blood lint, --fix, blood bench, blood profile, faster code |
 | 33 | [How to Upgrade Blood to a New Version](https://blog.petehouston.com/posts/upgrade-blood) | [`33-upgrade-blood`](33-upgrade-blood) | blood update, toolchains, pinning, blood rewrite, going back |
+| 34 | [How to Read User Input in Blood](https://blog.petehouston.com/posts/blood-read-user-input) | [`34-blood-read-user-input`](34-blood-read-user-input) | StdinLineReader, prompts, numbers, loops, piped input, tests |
+| 35 | [How to Read and Write Files in Blood](https://blog.petehouston.com/posts/blood-read-write-files) | [`35-blood-read-write-files`](35-blood-read-write-files) | read_text, write_text, append, lines, folders, paths, errors |
+| 36 | [How to Read Command Line Arguments in Blood](https://blog.petehouston.com/posts/blood-command-line-arguments) | [`36-blood-command-line-arguments`](36-blood-command-line-arguments) | std.os.args, cli.Command, options, flags, subcommands, exit codes |
 
 ## Having a question?
 

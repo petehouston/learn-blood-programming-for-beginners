@@ -1,0 +1,17 @@
+fn describe(path: str) -> str needs { std.sys.Fs } {
+    match try { std.sys.Fs.read(path)? } {
+        .Ok(data) => "$path has ${data.len()} bytes",
+        .Err(e) => match e.kind {
+            .NotFound => "$path doesn't exist",
+            .Denied => "you may not read $path",
+            _ => "$path: ${e.kind}",
+        },
+    }
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Fs } {
+    let notes = std.sys.Fs.read_text("notes.txt") ?? ""
+    std.sys.Stdio.eprintln("${notes.len()} bytes of notes")
+    std.sys.Stdio.eprintln(describe("notes.txt"))
+    std.sys.Stdio.eprintln(describe("/"))
+}

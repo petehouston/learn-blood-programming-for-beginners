@@ -1,0 +1,13 @@
+fn read_number(text: str) -> str {
+    let number: Option<u64> = try std.text.parse_u64(text)
+    match number {
+        .Some(n) => "$text is a number, and twice as much is ${n * 2}",
+        .None => "$text isn't a number",
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    for text in ["21", "-3", "2.5", "12 apples"] {
+        std.sys.Stdio.eprintln(read_number(text))
+    }
+}

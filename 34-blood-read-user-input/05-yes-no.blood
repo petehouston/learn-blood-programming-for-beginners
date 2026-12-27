@@ -1,0 +1,10 @@
+fn means_yes(answer: str) -> bool {
+    let word = answer.trim().lower()
+    word == "y" || word == "yes"
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    for answer in ["y", " YES ", "no", "", "maybe"] {
+        std.sys.Stdio.eprintln("'$answer' means ${if means_yes(answer) { "yes" } else { "no" }}")
+    }
+}

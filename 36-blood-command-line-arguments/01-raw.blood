@@ -1,0 +1,5 @@
+pub fn main() needs { std.sys.Stdio, std.sys.Env } {
+    let args = std.os.args()
+    std.sys.Stdio.eprintln("${args.len()} arguments")
+    for arg in args { std.sys.Stdio.eprintln("- $arg") }
+}

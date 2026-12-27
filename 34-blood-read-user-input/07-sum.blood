@@ -1,0 +1,13 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.io.TooLong } {
+    let input = std.io.StdinLineReader.new(.{})
+    let sum: u64 = 0
+    let bad: u64 = 0
+    while input.next_line()? is .Some(line) {
+        let number: Option<u64> = try std.text.parse_u64(line.trim())
+        match number {
+            .Some(n) => { sum += n },
+            .None => { bad += 1 },
+        }
+    }
+    std.sys.Stdio.write_out("sum: $sum, not a number: $bad\n")?
+}

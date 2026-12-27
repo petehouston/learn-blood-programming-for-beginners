@@ -1,0 +1,32 @@
+fn run_command(line: str, mut names: Vec<str>) -> Option<str> {
+    let words = line.trim().split(" ")
+    match words[0] {
+        "add" if words.len() > 1 => {
+            let name = std.text.join(words[1..].to_vec(), " ")
+            names.push(name.clone())
+            .Some("added $name")
+        },
+        "list" => .Some(if names.is_empty() { "nobody yet" } else { std.text.join(names, ", ") }),
+        "quit" => .None,
+        _ => .Some("I know: add NAME, list, quit"),
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let input = std.io.StdinLineReader.new(.{})
+    let names: Vec<str> = []
+    loop {
+        std.sys.Stdio.write_out("> ")?
+        let line = input.next_line() ?? .None
+        let .Some(text) = line else { break }
+        let .Some(answer) = run_command(text, mut names) else { break }
+        std.sys.Stdio.write_out("$answer\n")?
+    }
+}
+
+test "commands" {
+    let names: Vec<str> = []
+    assert run_command("add Ana", mut names) is .Some(_)
+    assert run_command("list", mut names) == .Some("Ana")
+    assert run_command("quit", mut names) is .None
+}

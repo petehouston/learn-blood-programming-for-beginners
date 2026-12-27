@@ -1,0 +1,15 @@
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Fs } {
+    let args = std.os.args()
+    if args.is_empty() {
+        std.sys.Stdio.eprintln("usage: check FILE...")
+        return 2
+    }
+    let missing: u64 = 0
+    for path in args {
+        if !(std.sys.Fs.exists(path) ?? false) {
+            std.sys.Stdio.eprintln("$path is missing")
+            missing += 1
+        }
+    }
+    if missing > 0 { 1 } else { 0 }
+}

@@ -1,0 +1,21 @@
+fn read(mut input: std.io.StdinLineReader, question: str) -> Option<str> needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("$question ")?
+    input.next_line() ?? .None
+}
+
+fn ask_number(mut input: std.io.StdinLineReader, question: str, min: u64, max: u64) -> Option<u64> needs { std.sys.Stdio } fails { std.sys.IoError } {
+    while read(mut input, question)? is .Some(line) {
+        let number: Option<u64> = try std.text.parse_u64(line.trim())
+        if number is .Some(n) && n >= min && n <= max { return .Some(n) }
+        std.sys.Stdio.write_out("Please type a number from $min to $max.\n")?
+    }
+    .None
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let input = std.io.StdinLineReader.new(.{})
+    match ask_number(mut input, "How old are you?", 1, 120)? {
+        .Some(age) => std.sys.Stdio.write_out("In ten years, you'll be ${age + 10}.\n")?,
+        .None => std.sys.Stdio.write_out("\nBye!\n")?,
+    }
+}

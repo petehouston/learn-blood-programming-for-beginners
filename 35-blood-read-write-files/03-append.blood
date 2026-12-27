@@ -1,0 +1,12 @@
+fn add_line(path: str, line: str) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let file = std.sys.Fs.open(path, std.sys.OpenHow.Append)?
+    defer std.sys.Fs.close_quiet(move file)
+    std.sys.Fs.write_all(file, "$line\n")?
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
+    add_line("diary.txt", "Monday: learned about files")?
+    add_line("diary.txt", "Tuesday: forgot everything")?
+    std.sys.Stdio.eprintln(std.sys.Fs.read_text("diary.txt")?.trim())
+    std.sys.Fs.remove("diary.txt")?
+}

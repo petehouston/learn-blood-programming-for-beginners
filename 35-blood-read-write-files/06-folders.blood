@@ -1,0 +1,17 @@
+pub fn main() needs { std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError } {
+    std.sys.Fs.make_dir_all("photos/2027")?
+    std.sys.write_text("photos/list.txt", "one, two")?
+    std.sys.write_text(std.path.join("photos/2027", "sea.txt"), "blue")?
+
+    let entries = std.sys.Fs.list("photos")?
+    entries.sort_by { a, b => a.name.cmp(b.name) }
+    for entry in entries {
+        let kind = if entry.kind is .Dir { "folder" } else { "file" }
+        std.sys.Stdio.eprintln("${entry.name} is a $kind")
+    }
+
+    for found in std.fs_ops.walk_dir("photos")? {
+        std.sys.Stdio.eprintln(found.path)
+    }
+    std.sys.Fs.remove_tree("photos")?
+}

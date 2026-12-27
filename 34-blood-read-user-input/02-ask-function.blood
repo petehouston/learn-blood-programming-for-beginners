@@ -1,0 +1,16 @@
+fn ask(mut input: std.io.StdinLineReader, question: str) -> str needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("$question ")?
+    let line = input.next_line() ?? .None
+    (line ?? "").trim()
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let input = std.io.StdinLineReader.new(.{})
+    let name = ask(mut input, "What's your name?")?
+    let city = ask(mut input, "Where do you live?")?
+    if name.is_empty() || city.is_empty() {
+        std.sys.Stdio.write_out("You don't want to tell me? That's fine.\n")?
+        return
+    }
+    std.sys.Stdio.write_out("Hello, $name from $city!\n")?
+}

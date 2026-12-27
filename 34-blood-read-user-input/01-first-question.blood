@@ -1,0 +1,6 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.io.TooLong } {
+    let input = std.io.StdinLineReader.new(.{})
+    std.sys.Stdio.write_out("What's your name? ")?
+    let name = input.next_line()? ?? "stranger"
+    std.sys.Stdio.write_out("Hello, $name!\n")?
+}

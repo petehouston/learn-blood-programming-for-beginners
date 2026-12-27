@@ -1,0 +1,26 @@
+@derive(cli.Command)
+@cli.Command(about: "Greet people in the terminal", version: "1.0.0")
+pub struct Greet {
+    @cli.Command(positional: true, help: "Who to greet")
+    names: Vec<str>,
+    @cli.Command(short: "n", help: "How many times", default: "1")
+    count: u64,
+    @cli.Command(short: "l", help: "Use capital letters")
+    loud: bool,
+}
+
+fn greet(g: Greet) needs { std.sys.Stdio } {
+    for name in g.names {
+        let text = if g.loud { std.text.upper("hello, $name") } else { "hello, $name" }
+        for _ in 0..g.count { std.sys.Stdio.eprintln(text) }
+    }
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio } {
+    try {
+        greet(cli.parse<Greet>(std.os.args())?)
+        0
+    } catch {
+        usage => cli.report(usage),
+    }
+}

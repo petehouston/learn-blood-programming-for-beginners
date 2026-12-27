@@ -1,0 +1,7 @@
+pub fn main() needs { std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
+    std.sys.write_text("shopping.txt", "tea\nmilk\nbread\n")?
+    let text = std.sys.Fs.read_text("shopping.txt")?
+    std.sys.Stdio.eprintln("The file has ${text.len()} bytes.")
+    for item in text.lines() { std.sys.Stdio.eprintln("- $item") }
+    std.sys.Fs.remove("shopping.txt")?
+}

@@ -1,0 +1,16 @@
+fn longest_line(path: str) -> str needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, std.io.TooLong } {
+    let file = std.sys.Fs.open(path, std.sys.OpenHow.Read)?
+    let reader = std.io.FdLineReader.new(move file, path, .{})
+    defer std.io.FdLineReader.close_quiet(move reader)
+    let longest = ""
+    while reader.next_line()? is .Some(line) {
+        if line.len() > longest.len() { longest = line }
+    }
+    longest
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError, std.Malformed, std.io.TooLong } {
+    std.sys.write_text("poem.txt", "Roses are red\nviolets are blue\nI like tea\n")?
+    std.sys.Stdio.eprintln(longest_line("poem.txt")?)
+    std.sys.Fs.remove("poem.txt")?
+}

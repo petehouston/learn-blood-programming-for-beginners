@@ -1,0 +1,10 @@
+fn save(path: str, text: str) needs { std.sys.Fs } fails { std.sys.IoError } {
+    std.sys.Fs.write_atomic(path, text)?
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
+    save("score.txt", "10")?
+    save("score.txt", "25")?
+    std.sys.Stdio.eprintln("score: ${std.sys.Fs.read_text("score.txt")?}")
+    std.sys.Fs.remove("score.txt")?
+}
