@@ -1,0 +1,14 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let savings: f64 = 1000.0
+    let years: u64 = 0
+    while savings < 1500.0 {
+        savings *= 1.05
+        years += 1
+    }
+    std.sys.Stdio.write_out("$years years\n")?
+
+    let queue: Vec<str> = ["wash", "dry", "fold"]
+    while queue.try_pop() is .Some(task) {
+        std.sys.Stdio.write_out("$task\n")?
+    }
+}

@@ -1,0 +1,15 @@
+fn describe(code: u64) -> str {
+    match code {
+        200 => "all is well",
+        301 | 302 => "it moved",
+        404 => "not found",
+        n if n >= 500 => "the server has a problem",
+        _ => "something else",
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    for code in [200u64, 302, 404, 503, 418] {
+        std.sys.Stdio.write_out("$code: ${describe(code)}\n")?
+    }
+}

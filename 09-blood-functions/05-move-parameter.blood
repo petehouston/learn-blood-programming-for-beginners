@@ -1,0 +1,10 @@
+fn sorted(move names: Vec<str>) -> Vec<str> {
+    names.sort()
+    names
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let guests: Vec<str> = ["Mia", "Ana", "Leo"]
+    let in_order = sorted(move guests)
+    std.sys.Stdio.write_out("$in_order\n")?
+}

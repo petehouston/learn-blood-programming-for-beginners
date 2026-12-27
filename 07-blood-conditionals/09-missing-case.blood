@@ -1,0 +1,10 @@
+fn describe(code: u64) -> str {
+    match code {
+        200 => "all is well",
+        404 => "not found",
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${describe(200)}\n")?
+}

@@ -1,0 +1,8 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let lines: Vec<str> = ["name: Ana", "", "# a comment", "city: Oslo", "end", "ignored"]
+    for line in lines {
+        if line.is_empty() || line.starts_with("#") { continue }
+        if line == "end" { break }
+        std.sys.Stdio.write_out("$line\n")?
+    }
+}

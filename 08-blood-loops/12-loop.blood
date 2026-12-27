@@ -1,0 +1,10 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let n: u64 = 27
+    let steps: u64 = 0
+    loop {
+        if n == 1 { break }
+        n = if n % 2 == 0 { n / 2 } else { n * 3 + 1 }
+        steps += 1
+    }
+    std.sys.Stdio.write_out("$steps steps\n")?
+}

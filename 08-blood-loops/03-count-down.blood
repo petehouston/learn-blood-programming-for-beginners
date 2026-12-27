@@ -1,0 +1,9 @@
+fn say(text: str) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("$text\n")?
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    for i in 0..3u64 { say("${3 - i}...")? }
+    say("Go!")?
+    for i in 0..4u64 { say("${i * 5} minutes")? }
+}

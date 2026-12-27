@@ -1,0 +1,9 @@
+fn add_bonus(points: u64) {
+    points += 10
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let points: u64 = 50
+    add_bonus(points)
+    std.sys.Stdio.write_out("$points\n")?
+}

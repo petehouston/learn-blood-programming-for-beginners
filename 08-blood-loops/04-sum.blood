@@ -1,0 +1,11 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let prices: Vec<u64> = [12, 30, 7, 25]
+    let sum: u64 = 0
+    let highest: u64 = 0
+    for price in prices {
+        sum += price
+        if price > highest { highest = price }
+    }
+    std.sys.Stdio.write_out("sum $sum, highest $highest\n")?
+    std.sys.Stdio.write_out("average ${sum.to_f64() / prices.len().to_f64()}\n")?
+}

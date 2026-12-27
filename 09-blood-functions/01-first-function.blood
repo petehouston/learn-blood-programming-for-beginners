@@ -1,0 +1,9 @@
+fn area(width: u64, height: u64) -> u64 {
+    width * height
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let kitchen = area(4, 3)
+    let hall = area(6, 2)
+    std.sys.Stdio.write_out("$kitchen and $hall, together ${kitchen + hall}\n")?
+}

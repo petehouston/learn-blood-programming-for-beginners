@@ -1,0 +1,11 @@
+struct Style { width: u64 = 20, fill: str = "." }
+
+fn banner(text: str, style: Style) -> str {
+    let side = style.fill.repeat((style.width - text.len()) / 2)
+    "$side$text$side"
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${banner("menu", .{})}\n")?
+    std.sys.Stdio.write_out("${banner("menu", fill: "*")}\n")?
+}

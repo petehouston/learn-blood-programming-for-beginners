@@ -38,6 +38,9 @@ Each folder has a README with the command and the output of every example. A few
 | 4 | [How to Use Numbers in Blood](https://blog.petehouston.com/posts/blood-numbers) | [`04-blood-numbers`](04-blood-numbers) | Integers, floats, overflow, conversions, rounding, parsing |
 | 5 | [How to Use Operators in Blood](https://blog.petehouston.com/posts/blood-operators) | [`05-blood-operators`](05-blood-operators) | Arithmetic, comparison, logic, bits, ?, ??, precedence |
 | 6 | [How to Use Strings in Blood](https://blog.petehouston.com/posts/blood-strings) | [`06-blood-strings`](06-blood-strings) | Interpolation, search, split, join, UTF-8, padding |
+| 7 | [How to Use Conditionals in Blood](https://blog.petehouston.com/posts/blood-conditionals) | [`07-blood-conditionals`](07-blood-conditionals) | if, else, if as a value, early return, match basics |
+| 8 | [How to Use Loops in Blood](https://blog.petehouston.com/posts/blood-loops) | [`08-blood-loops`](08-blood-loops) | for, ranges, while, loop, break, continue, for else |
+| 9 | [How to Write Functions in Blood](https://blog.petehouston.com/posts/blood-functions) | [`09-blood-functions`](09-blood-functions) | Parameters, results, mut and move, needs, fails, recursion |
 
 ## Having a question?
 

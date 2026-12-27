@@ -1,0 +1,12 @@
+fn first_big(prices: Vec<u64>) -> u64 {
+    for price in prices {
+        if price > 100 { break price }
+    } else {
+        0
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${first_big([20, 150, 300])}\n")?
+    std.sys.Stdio.write_out("${first_big([20, 30])}\n")?
+}

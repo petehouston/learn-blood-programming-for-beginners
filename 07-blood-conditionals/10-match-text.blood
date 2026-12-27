@@ -1,0 +1,14 @@
+fn run(command: str) -> str {
+    match command {
+        "help" | "?" => "commands: help, version, quit",
+        "version" => "1.0",
+        "quit" => "bye",
+        _ => "I don't know $command",
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    for command in ["?", "version", "dance"] {
+        std.sys.Stdio.write_out("${run(command)}\n")?
+    }
+}

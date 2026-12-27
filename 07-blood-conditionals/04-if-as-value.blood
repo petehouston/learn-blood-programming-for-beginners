@@ -1,0 +1,13 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let hour: u64 = 19
+    let greeting = if hour < 12 {
+        "Good morning"
+    } else if hour < 18 {
+        "Good afternoon"
+    } else {
+        "Good evening"
+    }
+    let count: u64 = 1
+    let word = if count == 1 { "message" } else { "messages" }
+    std.sys.Stdio.write_out("$greeting, you have $count $word\n")?
+}

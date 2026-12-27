@@ -1,0 +1,7 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let prices: Vec<u64> = [12, 30, 7]
+    for price in mut prices {
+        price += 1
+    }
+    std.sys.Stdio.write_out("$prices\n")?
+}

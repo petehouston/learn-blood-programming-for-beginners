@@ -1,0 +1,11 @@
+fn first_word(text: str) -> str {
+    let .Some(word) = std.text.split_whitespace(text).get_cloned(0) else {
+        return "(empty)"
+    }
+    std.text.upper(word)
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${first_word("hello out there")}\n")?
+    std.sys.Stdio.write_out("${first_word("   ")}\n")?
+}

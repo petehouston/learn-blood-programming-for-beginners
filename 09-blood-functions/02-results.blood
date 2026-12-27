@@ -1,0 +1,16 @@
+fn print_line(width: u64) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${"=".repeat(width)}\n")?
+}
+
+fn grade(points: u64) -> str {
+    if points >= 90 { return "A" }
+    if points >= 75 { return "B" }
+    if points >= 60 { return "C" }
+    "F"
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    print_line(12)?
+    std.sys.Stdio.write_out("91: ${grade(91)}, 62: ${grade(62)}\n")?
+    print_line(12)?
+}

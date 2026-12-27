@@ -1,0 +1,6 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let items: u64 = 3
+    if items {
+        std.sys.Stdio.write_out("the cart is not empty\n")?
+    }
+}

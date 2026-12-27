@@ -1,0 +1,9 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let guests: Vec<str> = ["Ana", "Leo", "Mia"]
+    for guest in guests {
+        std.sys.Stdio.write_out("Welcome, $guest\n")?
+    }
+    for n in 1..=3u64 {
+        std.sys.Stdio.write_out("$n squared is ${n * n}\n")?
+    }
+}

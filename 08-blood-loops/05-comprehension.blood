@@ -1,0 +1,5 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let prices: Vec<u64> = [12, 30, 7, 25]
+    let doubled: Vec<u64> = [p * 2 for p in prices]
+    std.sys.Stdio.write_out("$doubled\n")?
+}

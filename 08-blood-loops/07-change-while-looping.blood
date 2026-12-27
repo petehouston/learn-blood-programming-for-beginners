@@ -1,0 +1,7 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let numbers: Vec<u64> = [1, 2, 3]
+    for n in numbers {
+        if n == 2 { numbers.push(20) }
+    }
+    std.sys.Stdio.write_out("${numbers.len()}\n")?
+}

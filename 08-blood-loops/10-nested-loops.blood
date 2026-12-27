@@ -1,0 +1,15 @@
+fn find(grid: Vec<Vec<u64>>, wanted: u64) -> Option<(u64, u64)> {
+    for row in 0..grid.len() {
+        for col in 0..grid[row].len() {
+            if grid[row][col] == wanted { return .Some((row, col)) }
+        }
+    }
+    .None
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let grid: Vec<Vec<u64>> = [[4, 8, 15], [16, 23, 42]]
+    if find(grid, 23) is .Some(place) {
+        std.sys.Stdio.write_out("row ${place.0}, column ${place.1}\n")?
+    }
+}

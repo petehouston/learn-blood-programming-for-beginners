@@ -1,0 +1,12 @@
+fn factorial(n: u64) -> u64 {
+    if n <= 1 { 1 } else { n * factorial(n - 1) }
+}
+
+fn sum_digits(n: u64) -> u64 {
+    if n < 10 { n } else { n % 10 + sum_digits(n / 10) }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${factorial(5)} ${factorial(20)}\n")?
+    std.sys.Stdio.write_out("${sum_digits(90210)}\n")?
+}

@@ -1,0 +1,14 @@
+fn say(text: str) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("$text\n")?
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let total: u64 = 42
+    if total >= 50 {
+        say("Shipping is free")?
+    } else if total >= 25 {
+        say("Shipping is 3 dollars")?
+    } else {
+        say("Shipping is 6 dollars")?
+    }
+}

@@ -1,0 +1,14 @@
+fn phone_of(name: str) -> Option<str> {
+    if name == "Ana" { return .Some("555-0134") }
+    .None
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    for name in ["Ana", "Leo"] {
+        if phone_of(name) is .Some(phone) {
+            std.sys.Stdio.write_out("call $name at $phone\n")?
+        } else {
+            std.sys.Stdio.write_out("no number for $name\n")?
+        }
+    }
+}

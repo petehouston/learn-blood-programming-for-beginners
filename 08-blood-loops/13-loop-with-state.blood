@@ -1,0 +1,10 @@
+fn power(base: u64, exponent: u64) -> u64 {
+    loop (left: u64 = exponent, result: u64 = 1) {
+        if left == 0 { break result }
+        continue(left - 1, result * base)
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${power(2, 10)} ${power(3, 4)}\n")?
+}

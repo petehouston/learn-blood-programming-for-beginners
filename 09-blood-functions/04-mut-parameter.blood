@@ -1,0 +1,18 @@
+fn add_bonus(mut points: u64, bonus: u64) {
+    points += bonus
+}
+
+fn add_guest(mut guests: Vec<str>, name: str) {
+    if !guests.contains(name) { guests.push(name.clone()) }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let points: u64 = 50
+    add_bonus(mut points, 10)
+    std.sys.Stdio.write_out("$points\n")?
+
+    let guests: Vec<str> = ["Ana"]
+    add_guest(mut guests, "Leo")
+    add_guest(mut guests, "Ana")
+    std.sys.Stdio.write_out("${guests.len()} guests\n")?
+}

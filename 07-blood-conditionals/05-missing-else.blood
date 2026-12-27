@@ -1,0 +1,5 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let hour: u64 = 19
+    let greeting = if hour < 12 { "Good morning" }
+    std.sys.Stdio.write_out("$greeting\n")?
+}
