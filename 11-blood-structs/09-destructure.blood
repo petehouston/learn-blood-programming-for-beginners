@@ -1,0 +1,8 @@
+struct Point { x: i64, y: i64, label: str }
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let home = Point { x: 3, y: 4, label: "home" }
+    let Point { x, y, .. } = home
+    let distance = (x * x + y * y).to_f64().sqrt()
+    std.sys.Stdio.write_out("$distance\n")?
+}

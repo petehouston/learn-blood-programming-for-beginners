@@ -1,0 +1,16 @@
+fn parse_age(text: str) -> Result<u64, str> {
+    let age = std.num.parse_u64(text.trim()) catch {
+        _ => return .Err("'$text' is not a number")
+    }
+    if age > 130 { return .Err("$age is too old") }
+    .Ok(age)
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    for text in ["34", "abc", "200"] {
+        match parse_age(text) {
+            .Ok(age) => std.sys.Stdio.write_out("age $age\n")?,
+            .Err(message) => std.sys.Stdio.write_out("problem: $message\n")?,
+        }
+    }
+}

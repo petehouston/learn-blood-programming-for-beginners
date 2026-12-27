@@ -1,0 +1,21 @@
+struct Product { name: str, price: u64, stock: u64 = 0 }
+
+/// Makes a product that isn't in stock yet.
+fn Product.new(move name: str, price: u64) -> Product {
+    Product { name, price }
+}
+
+fn Product.value(p: Product) -> u64 {
+    p.price * p.stock
+}
+
+fn Product.restock(mut p: Product, amount: u64) {
+    p.stock += amount
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let mug = Product.new("Mug", 8)
+    mug.restock(25)
+    mug.restock(5)
+    std.sys.Stdio.write_out("${mug.stock} mugs are worth ${mug.value()} dollars\n")?
+}

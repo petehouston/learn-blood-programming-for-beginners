@@ -1,0 +1,22 @@
+enum Payment {
+    Cash
+    Card { number: str }
+    Transfer { bank: str, reference: u64 }
+}
+
+fn describe(p: Payment) -> str {
+    match p {
+        .Cash => "cash",
+        .Card(number) => "card ending in ${number[number.len() - 4..]}",
+        .Transfer { bank, reference } => "transfer from $bank, number $reference",
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let payments: Vec<Payment> = [
+        .Cash,
+        .Card("4000123412341234"),
+        .Transfer { bank: "First Bank", reference: 5512 },
+    ]
+    for p in payments { std.sys.Stdio.write_out("${describe(p)}\n")? }
+}

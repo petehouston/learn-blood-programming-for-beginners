@@ -1,0 +1,22 @@
+struct User { name: str, email: Option<str> }
+
+fn find(users: Vec<User>, name: str) -> Option<User> {
+    for u in users {
+        if u.name == name { return .Some(u.clone()) }
+    }
+    .None
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let users: Vec<User> = [
+        User { name: "Ana", email: .Some("ana@example.com") },
+        User { name: "Leo", email: .None },
+    ]
+    for name in ["Ana", "Leo", "Tom"] {
+        let line = match find(users, name) {
+            .None => "no user $name",
+            .Some(u) => "$name: ${u.email ?? "no address"}",
+        }
+        std.sys.Stdio.write_out("$line\n")?
+    }
+}

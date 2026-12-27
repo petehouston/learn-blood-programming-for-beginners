@@ -1,0 +1,22 @@
+enum Contact { Email { address: str }, Phone { country: u64, number: str } }
+
+struct Person { name: str, contact: Option<Contact> }
+
+fn reach(p: Person) -> str {
+    match p {
+        Person { name, contact: .Some(.Email(address)) } => "$name, write to $address",
+        Person { name, contact: .Some(.Phone { country: 1, number }) } => "$name, call $number",
+        Person { name, contact: .Some(.Phone { country, number }) } => "$name, call +$country $number",
+        Person { name, contact: .None } => "$name can't be reached",
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let people: Vec<Person> = [
+        Person { name: "Ana", contact: .Some(.Email("ana@example.com")) },
+        Person { name: "Leo", contact: .Some(.Phone { country: 1, number: "555-0134" }) },
+        Person { name: "Mia", contact: .Some(.Phone { country: 47, number: "555-0199" }) },
+        Person { name: "Tom", contact: .None },
+    ]
+    for p in people { std.sys.Stdio.write_out("${reach(p)}\n")? }
+}

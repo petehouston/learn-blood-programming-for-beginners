@@ -1,0 +1,19 @@
+struct Product { name: str, price: u64 }
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let shop: Vec<Product> = [
+        Product { name: "Shirt", price: 19 },
+        Product { name: "Mug", price: 8 },
+        Product { name: "Poster", price: 12 },
+    ]
+    shop.sort_by { a, b => a.price.cmp(b.price) }
+    for p in mut shop { p.price += 1 }
+    for p in shop { std.sys.Stdio.write_out("${p.name} ${p.price}\n")? }
+
+    let cheap = shop.count { p => p.price < 15 }
+    std.sys.Stdio.write_out("$cheap products under 15 dollars\n")?
+    let found = shop.find { p => p.name == "Mug" }
+    if found is .Some(mug) {
+        std.sys.Stdio.write_out("a mug costs ${mug.price}\n")?
+    }
+}

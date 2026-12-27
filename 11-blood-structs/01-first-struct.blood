@@ -1,0 +1,13 @@
+struct Product {
+    name: str
+    price: u64
+    stock: u64 = 0
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let mug = Product { name: "Mug", price: 8, stock: 25 }
+    let shirt = Product { name: "Shirt", price: 19 }
+    mug.price = 9
+    std.sys.Stdio.write_out("${mug.name}: ${mug.price} dollars, ${mug.stock} left\n")?
+    std.sys.Stdio.write_out("${shirt.name}: ${shirt.price} dollars, ${shirt.stock} left\n")?
+}

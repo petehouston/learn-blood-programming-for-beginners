@@ -1,0 +1,8 @@
+namespace app
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let account = bank.Account.open("Ana")
+    account.deposit(50)
+    account.balance = 1000000
+    std.sys.Stdio.write_out("${account.balance_of()}\n")?
+}

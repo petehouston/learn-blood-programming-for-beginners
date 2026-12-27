@@ -1,0 +1,6 @@
+struct Point { x: i64, y: i64 }
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let p = Point { x: 3, y: 4 }
+    std.sys.Stdio.write_out("$p\n")?
+}

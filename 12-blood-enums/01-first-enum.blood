@@ -1,0 +1,21 @@
+@derive(Show, Eq)
+enum Status {
+    Open
+    Paid
+    Shipped
+}
+
+fn next(s: Status) -> Status {
+    match s {
+        .Open => .Paid,
+        .Paid => .Shipped,
+        .Shipped => .Shipped,
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let status: Status = .Open
+    std.sys.Stdio.write_out("$status\n")?
+    status = next(status)
+    std.sys.Stdio.write_out("$status, paid: ${status == .Paid}\n")?
+}

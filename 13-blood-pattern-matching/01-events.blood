@@ -1,0 +1,32 @@
+enum Event {
+    Click { x: i64, y: i64 }
+    Key { code: u64, shift: bool }
+    Text { value: str }
+    Close
+}
+
+fn describe(e: Event) -> str {
+    match e {
+        .Click { x: 0, y: 0 } => "a click in the corner",
+        .Click { x, y } => "a click at $x, $y",
+        .Key { code: 27, .. } => "escape",
+        .Key { code, shift: true } => "shift and key $code",
+        .Key { code, .. } => "key $code",
+        .Text(value) if value.is_empty() => "an empty text",
+        .Text(value) => "the text '$value'",
+        .Close => "goodbye",
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let events: Vec<Event> = [
+        .Click { x: 0, y: 0 },
+        .Click { x: 12, y: 40 },
+        .Key { code: 27, shift: true },
+        .Key { code: 65, shift: true },
+        .Text(""),
+        .Text("hello"),
+        .Close,
+    ]
+    for e in events { std.sys.Stdio.write_out("${describe(e)}\n")? }
+}

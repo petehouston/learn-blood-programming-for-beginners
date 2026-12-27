@@ -1,0 +1,18 @@
+enum Status {
+    Open
+    Paid
+    Shipped
+    Canceled
+}
+
+fn describe(s: Status) -> str {
+    match s {
+        .Open => "waiting for the money",
+        .Paid => "will be packed soon",
+        .Shipped => "on its way",
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${describe(.Open)}\n")?
+}

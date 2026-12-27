@@ -1,0 +1,15 @@
+enum Reply { Ok { code: u64, body: str }, Failed { reason: str } }
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let replies: Vec<Reply> = [
+        .Ok { code: 200, body: "hello" },
+        .Failed("no network"),
+        .Ok { code: 404, body: "" },
+    ]
+    let good: u64 = 0
+    for r in replies {
+        if r is .Ok { code, .. } && code < 300 { good += 1 }
+        if r is .Failed(reason) { std.sys.Stdio.write_out("failed: $reason\n")? }
+    }
+    std.sys.Stdio.write_out("$good good, first is fine: ${replies[0] is .Ok { .. }}\n")?
+}

@@ -1,0 +1,11 @@
+fn size(n: u64) -> str {
+    match n {
+        0 => "nothing",
+        1..=9 => "one digit",
+        _ => "more",
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${size(5)}\n")?
+}

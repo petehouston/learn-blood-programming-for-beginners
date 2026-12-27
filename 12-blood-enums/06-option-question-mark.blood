@@ -1,0 +1,15 @@
+fn first_char(text: str) -> Option<str> {
+    if text.is_empty() { return .None }
+    .Some(text[0..1].clone())
+}
+
+fn initials(first: str, last: str) -> Option<str> {
+    let a = first_char(first)?
+    let b = first_char(last)?
+    .Some("$a$b")
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${initials("Ada", "Lovelace") ?? "?"}\n")?
+    std.sys.Stdio.write_out("${initials("Plato", "") ?? "?"}\n")?
+}

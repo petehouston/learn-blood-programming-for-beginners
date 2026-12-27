@@ -1,0 +1,12 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    for n in 1..=15u64 {
+        let word = match (n % 3, n % 5) {
+            (0, 0) => "FizzBuzz",
+            (0, _) => "Fizz",
+            (_, 0) => "Buzz",
+            _ => "$n",
+        }
+        std.sys.Stdio.write_out("$word ")?
+    }
+    std.sys.Stdio.write_out("\n")?
+}

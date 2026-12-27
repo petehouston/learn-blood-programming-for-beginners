@@ -1,0 +1,17 @@
+@derive(Copy, Show, Eq)
+enum Hand { Rock, Paper, Scissors }
+
+fn winner(a: Hand, b: Hand) -> str {
+    match (a, b) {
+        (.Rock, .Scissors) | (.Scissors, .Paper) | (.Paper, .Rock) => "the first player",
+        (x, y) if x == y => "nobody",
+        _ => "the second player",
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let games: Vec<(Hand, Hand)> = [(.Rock, .Scissors), (.Paper, .Paper), (.Rock, .Paper)]
+    for g in games {
+        std.sys.Stdio.write_out("${g.0} against ${g.1}: ${winner(g.0, g.1)}\n")?
+    }
+}

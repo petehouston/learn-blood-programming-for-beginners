@@ -1,0 +1,24 @@
+struct Address { street: str, city: str }
+
+struct Customer {
+    name: str
+    address: Address
+    orders: Vec<u64> = []
+}
+
+fn Customer.total(c: Customer) -> u64 {
+    let sum: u64 = 0
+    for order in c.orders { sum += order }
+    sum
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let ana = Customer {
+        name: "Ana",
+        address: Address { street: "Elm Street 5", city: "Oslo" },
+    }
+    ana.orders.push(40)
+    ana.orders.push(25)
+    ana.address.city = "Bergen"
+    std.sys.Stdio.write_out("${ana.name} from ${ana.address.city}: ${ana.total()}\n")?
+}

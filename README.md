@@ -42,6 +42,9 @@ Each folder has a README with the command and the output of every example. A few
 | 8 | [How to Use Loops in Blood](https://blog.petehouston.com/posts/blood-loops) | [`08-blood-loops`](08-blood-loops) | for, ranges, while, loop, break, continue, for else |
 | 9 | [How to Write Functions in Blood](https://blog.petehouston.com/posts/blood-functions) | [`09-blood-functions`](09-blood-functions) | Parameters, results, mut and move, needs, fails, recursion |
 | 10 | [How to Use Lists and Maps in Blood](https://blog.petehouston.com/posts/blood-lists-maps) | [`10-blood-lists-maps`](10-blood-lists-maps) | Vec, arrays, slices, sort, filter, Map, Set |
+| 11 | [How to Use Structs in Blood](https://blog.petehouston.com/posts/blood-structs) | [`11-blood-structs`](11-blood-structs) | Fields, defaults, methods, copies, nesting, private fields |
+| 12 | [How to Use Enums in Blood](https://blog.petehouston.com/posts/blood-enums) | [`12-blood-enums`](12-blood-enums) | Variants, data in variants, match, Option, Result |
+| 13 | [Pattern Matching in Blood](https://blog.petehouston.com/posts/blood-pattern-matching) | [`13-blood-pattern-matching`](13-blood-pattern-matching) | match, guards, tuples, nested patterns, is, let else |
 
 ## Having a question?
 

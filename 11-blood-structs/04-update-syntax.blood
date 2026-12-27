@@ -1,0 +1,10 @@
+struct Settings { theme: str = "light", font_size: u64 = 14, sound: bool = true }
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let normal = Settings {}
+    let night = Settings { theme: "dark", ..normal.clone() }
+    let big = Settings { font_size: 20, ..night.clone() }
+    for s in [normal, night, big] {
+        std.sys.Stdio.write_out("${s.theme} ${s.font_size} ${s.sound}\n")?
+    }
+}

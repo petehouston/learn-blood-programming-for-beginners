@@ -1,0 +1,12 @@
+namespace bank
+
+pub struct Account {
+    pub owner: str
+    priv balance: u64
+}
+
+pub fn Account.open(move owner: str) -> Account { Account { owner, balance: 0 } }
+
+pub fn Account.deposit(mut a: Account, amount: u64) { a.balance += amount }
+
+pub fn Account.balance_of(a: Account) -> u64 { a.balance }

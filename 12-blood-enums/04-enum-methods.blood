@@ -1,0 +1,18 @@
+@derive(Copy, Show)
+enum Light { Red, Yellow, Green }
+
+fn Light.next(l: Light) -> Light {
+    match l { .Red => .Green, .Green => .Yellow, .Yellow => .Red }
+}
+
+fn Light.seconds(l: Light) -> u64 {
+    match l { .Yellow => 3, .Red | .Green => 30 }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let light = Light.Red
+    for _ in 0..4u64 {
+        std.sys.Stdio.write_out("$light for ${light.seconds()} seconds\n")?
+        light = light.next()
+    }
+}
