@@ -1,0 +1,23 @@
+namespace todo.store
+
+pub fn load(path: str) -> todo.list.TodoList needs { std.sys.Fs } fails { std.sys.IoError, std.json.Bad, std.Malformed } {
+    if !std.sys.Fs.exists(path)? { return todo.list.TodoList {} }
+    std.json.decode<todo.list.TodoList>(std.sys.Fs.read_text(path)?)?
+}
+
+pub fn save(path: str, tasks: todo.list.TodoList) needs { std.sys.Fs } fails { std.sys.IoError } {
+    std.sys.Fs.write_atomic(path, "${std.json.encode_pretty(tasks)}\n")?
+}
+
+test "a list survives saving and loading" {
+    provide { std.sys.MemFs } {
+        assert load("/todo.json")?.tasks.is_empty()
+        let before = todo.list.TodoList {}
+        before.add("Buy tea", .Some("2027-01-05"))?
+        before.add("Say \"hello\"", .None)?
+        save("/todo.json", before)?
+        let again = load("/todo.json")?
+        assert again.tasks == before.tasks
+        assert again.next_id == 3
+    }
+}

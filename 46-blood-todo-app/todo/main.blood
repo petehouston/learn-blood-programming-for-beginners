@@ -1,0 +1,95 @@
+namespace todo
+
+const FILE: str = "todo.json"
+
+@derive(cli.Command)
+@cli.Command(name: "todo", about: "Keep a list of tasks")
+pub enum Command {
+    /// Add a task
+    Add {
+        @cli.Command(positional: true, help: "What to do") text: str,
+        @cli.Command(short: "d", help: "Day, such as 2027-01-05") due: Option<str>,
+    },
+    /// Show the open tasks
+    List { @cli.Command(short: "a", help: "Also show finished ones") all: bool },
+    /// Finish a task
+    Done { @cli.Command(positional: true) id: u64 },
+    /// Delete a task
+    Remove { @cli.Command(positional: true) id: u64 },
+}
+
+pub struct BadDate { text: str }
+
+fn show(data: list.TodoList, all: bool) -> str {
+    let shown = data.tasks.filter({ t => all || !t.done })
+    if shown.is_empty() { return "Nothing to do. Enjoy your day!\n" }
+    shown.sort_by { a, b => day(a).cmp(day(b)).then(a.id.cmp(b.id)) }
+    let out = ""
+    for t in shown {
+        let mark = if t.done { "x" } else { " " }
+        let due = if t.due is .Some(d) { " (due $d)" } else { "" }
+        out.push("[$mark] ${t.id}. ${t.text}$due\n")
+    }
+    out
+}
+
+/// A text for sorting by day. Tasks without a date come last.
+fn day(t: list.Task) -> str { t.due.clone() ?? "9999" }
+
+fn check_date(text: str) fails { BadDate } {
+    let _ = try { std.time.parse_date(text)? } catch { _ => fail BadDate { text: text.clone() } }
+}
+
+fn execute(command: Command) -> str needs { std.sys.Fs }
+fails { list.Problem, BadDate, std.sys.IoError, std.json.Bad, std.Malformed } {
+    let data = store.load(FILE)?
+    match command {
+        .Add { text, due } => {
+            if due is .Some(d) { check_date(d)? }
+            let task = data.add(text, due)?
+            store.save(FILE, data)?
+            "Added task ${task.id}.\n"
+        },
+        .List { all } => show(data, all),
+        .Done { id } => {
+            let text = data.finish(id)?
+            store.save(FILE, data)?
+            "Done: $text\n"
+        },
+        .Remove { id } => {
+            let text = data.remove(id)?
+            store.save(FILE, data)?
+            "Removed: $text\n"
+        },
+    }
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Fs } {
+    let message = try {
+        std.sys.Stdio.write_out(execute(cli.parse<Command>(std.os.args())?)?)?
+        return 0
+    } catch {
+        list.Problem.EmptyText => "A task needs a text.",
+        list.Problem.NoSuchTask { id } => "There's no task $id.",
+        list.Problem.AlreadyDone { id } => "Task $id is already done.",
+        BadDate { text } => "'$text' isn't a date. Write it like 2027-01-05.",
+        std.json.Bad { .. } => "$FILE is damaged. Nothing was changed.",
+        std.Malformed { .. } => "$FILE isn't a text file. Nothing was changed.",
+        std.sys.IoError { .. } => "Can't read or write $FILE.",
+        usage => return cli.report(usage),
+    }
+    std.sys.Stdio.eprintln(message)
+    1
+}
+
+test "a day with the list" {
+    provide { std.sys.MemFs } {
+        assert execute(.List { all: false })? == "Nothing to do. Enjoy your day!\n"
+        assert execute(.Add { text: "Bake a cake", due: .None })? == "Added task 1.\n"
+        assert execute(.Add { text: "Buy tea", due: .Some("2027-01-05") })? == "Added task 2.\n"
+        assert execute(.List { all: false })? == "[ ] 2. Buy tea (due 2027-01-05)\n[ ] 1. Bake a cake\n"
+        assert execute(.Done { id: 1 })? == "Done: Bake a cake\n"
+        assert execute(.List { all: false })? == "[ ] 2. Buy tea (due 2027-01-05)\n"
+        assert execute(.List { all: true })?.contains("[x] 1.")
+    }
+}

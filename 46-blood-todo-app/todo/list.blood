@@ -1,0 +1,64 @@
+namespace todo.list
+
+@derive(std.Json, Eq, Show)
+pub struct Task {
+    id: u64,
+    text: str,
+    done: bool = false,
+    due: Option<str> = .None,
+}
+
+@derive(std.Json)
+pub struct TodoList { next_id: u64 = 1, tasks: Vec<Task> = [] }
+
+@derive(Eq, Show)
+pub enum Problem { EmptyText, NoSuchTask { id: u64 }, AlreadyDone { id: u64 } }
+
+pub fn TodoList.add(mut todo: TodoList, text: str, due: Option<str>) -> Task fails { Problem } {
+    let clean = text.trim()
+    if clean.is_empty() { fail Problem.EmptyText }
+    let task = Task { id: todo.next_id, text: clean.clone(), due: due.clone() }
+    todo.next_id += 1
+    todo.tasks.push(task.clone())
+    task
+}
+
+priv fn TodoList.position(todo: TodoList, id: u64) -> u64 fails { Problem } {
+    for i in 0..todo.tasks.len() {
+        if todo.tasks[i].id == id { return i }
+    }
+    fail Problem.NoSuchTask { id }
+}
+
+pub fn TodoList.finish(mut todo: TodoList, id: u64) -> str fails { Problem } {
+    let i = todo.position(id)?
+    if todo.tasks[i].done { fail Problem.AlreadyDone { id } }
+    todo.tasks[i].done = true
+    todo.tasks[i].text.clone()
+}
+
+pub fn TodoList.remove(mut todo: TodoList, id: u64) -> str fails { Problem } {
+    let i = todo.position(id)?
+    let text = todo.tasks[i].text.clone()
+    todo.tasks.retain({ t => t.id != id })
+    text
+}
+
+test "tasks get numbers that are never used twice" {
+    let todo = TodoList {}
+    assert todo.add("  Buy tea ", .None)?.id == 1
+    assert todo.add("Bake a cake", .None)?.id == 2
+    assert todo.remove(2)? == "Bake a cake"
+    assert todo.add("Eat the cake", .None)?.id == 3
+    assert todo.tasks[0].text == "Buy tea"
+}
+
+test "finishing a task" {
+    let todo = TodoList {}
+    todo.add("Buy tea", .None)?
+    assert todo.finish(1)? == "Buy tea"
+    assert todo.tasks[0].done
+    assert (try todo.finish(1)) == .Err(Problem.AlreadyDone { id: 1 })
+    assert (try todo.finish(7)) == .Err(Problem.NoSuchTask { id: 7 })
+    assert (try todo.add("   ", .None)) == .Err(Problem.EmptyText)
+}
