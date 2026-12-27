@@ -1,0 +1,12 @@
+fn average(numbers: Vec<f64>) -> f64
+    requires numbers.len() > 0
+{
+    let sum: f64 = 0.0
+    for n in numbers { sum += n }
+    sum / numbers.len().to_f64()
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln("${average([4.0, 7.0, 10.0])}")
+    std.sys.Stdio.eprintln("${average([])}")
+}

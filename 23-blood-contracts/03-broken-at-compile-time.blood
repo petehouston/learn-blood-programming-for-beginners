@@ -1,0 +1,9 @@
+fn share(cake: u64, guests: u64) -> u64
+    requires guests > 0
+{
+    cake / guests
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln("${share(12, 0)}")
+}

@@ -1,0 +1,18 @@
+service Visits { fn count() -> u64; }
+
+layer Visits.Memory: Visits {
+    let n: std.cell.Cell<u64> = std.cell.Cell.new(0)
+    fn count() -> u64 {
+        n.set(n.get() + 1)
+        n.get()
+    }
+}
+
+fn open_page(name: str) -> str needs { Visits } { "$name, visit ${Visits.count()}" }
+
+pub fn main() needs { std.sys.Stdio } {
+    provide { Visits.Memory } {
+        std.sys.Stdio.eprintln(open_page("home"))
+        std.sys.Stdio.eprintln(open_page("shop"))
+    }
+}

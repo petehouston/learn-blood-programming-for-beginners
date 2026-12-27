@@ -1,0 +1,10 @@
+fn greeting(name: str) -> str needs { std.sys.Clock } {
+    let hour = std.time.utc(std.sys.Clock.wall()).time.hour.to_u64()
+    let word = if hour < 12 { "Good morning" } else { "Good day" }
+    "$word, $name"
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Clock } {
+    let text = greeting("Ana")
+    std.sys.Stdio.eprintln("${text.ends_with(", Ana")}")
+}

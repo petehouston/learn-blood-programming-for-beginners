@@ -54,6 +54,8 @@ Each folder has a README with the command and the output of every example. A few
 | 20 | [How to Use Generics in Blood](https://blog.petehouston.com/posts/blood-generics) | [`20-blood-generics`](20-blood-generics) | Type parameters, bounds, generic structs and methods |
 | 21 | [How to Use Iterators in Blood](https://blog.petehouston.com/posts/blood-iterators) | [`21-blood-iterators`](21-blood-iterators) | for, filter, map, fold, own iterators, lazy sequences |
 | 22 | [How to Use Derive in Blood](https://blog.petehouston.com/posts/blood-derive) | [`22-blood-derive`](22-blood-derive) | Show, Eq, Ord, Hash, Default, Copy, Json, hiding a field |
+| 23 | [How to Use Contracts in Blood](https://blog.petehouston.com/posts/blood-contracts) | [`23-blood-contracts`](23-blood-contracts) | requires, ensures, assert, types with a where rule |
+| 24 | [How Services Work in Blood](https://blog.petehouston.com/posts/blood-services) | [`24-blood-services`](24-blood-services) | needs, provide, own services, layers, fake clock and environment |
 
 ## Having a question?
 

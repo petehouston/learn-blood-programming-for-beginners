@@ -1,0 +1,13 @@
+fn greeting(name: str) -> str needs { std.sys.Clock } {
+    let hour = std.time.utc(std.sys.Clock.wall()).time.hour.to_u64()
+    let word = if hour < 12 { "Good morning" } else { "Good day" }
+    "$word, $name"
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    provide { std.sys.Clock.Test } {
+        std.sys.Stdio.eprintln(greeting("Ana"))
+        std.sys.Clock.Test.advance(std.time.seconds(13 * 3600))
+        std.sys.Stdio.eprintln(greeting("Ana"))
+    }
+}

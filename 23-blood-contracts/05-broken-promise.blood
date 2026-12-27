@@ -1,0 +1,10 @@
+fn clamp_percent(n: i64) -> i64
+    ensures { r => r >= 0 && r <= 100 }
+{
+    if n > 100 { 100 } else { n }
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln("${clamp_percent(130)}")
+    std.sys.Stdio.eprintln("${clamp_percent(-5)}")
+}

@@ -1,0 +1,19 @@
+type Percent = u64 where self <= 100
+
+fn describe(p: Percent) -> str {
+    if p == 100 { "done" } else { "in progress" }
+}
+
+fn from_input(text: str) -> str {
+    let n = std.num.parse_u64(text) ?? 0
+    match Percent.check(n) {
+        .Some(p) => describe(p),
+        .None => "$n is not a percentage",
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln(describe(40))
+    std.sys.Stdio.eprintln(from_input("100"))
+    std.sys.Stdio.eprintln(from_input("250"))
+}

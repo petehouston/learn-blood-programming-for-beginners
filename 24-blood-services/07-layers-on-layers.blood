@@ -1,0 +1,17 @@
+service Prices { fn of(item: str) -> u64; }
+
+layer Prices.Fixed: Prices { fn of(item: str) -> u64 { item.len() } }
+
+layer Prices.Logged: Prices needs { Prices, std.sys.Stdio } {
+    fn of(item: str) -> u64 {
+        let price = Prices.of(item)
+        std.sys.Stdio.eprintln("asked for $item: $price")
+        price
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    provide { Prices.Fixed, Prices.Logged } {
+        std.sys.Stdio.eprintln("${Prices.of("tea") + Prices.of("cake")}")
+    }
+}

@@ -1,0 +1,12 @@
+fn progress_bar(done: u64, total: u64, width: u64) -> str
+    requires total > 0
+    requires done <= total
+{
+    let filled = done * width / total
+    "[${"#".repeat(filled)}${"-".repeat(width - filled)}]"
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln(progress_bar(3, 10, 20))
+    std.sys.Stdio.eprintln(progress_bar(10, 10, 20))
+}

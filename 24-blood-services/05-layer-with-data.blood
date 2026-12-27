@@ -1,0 +1,20 @@
+service Prices { fn of(item: str) -> Option<u64>; }
+
+layer Prices.Table(table: Map<str, u64>): Prices {
+    fn of(item: str) -> Option<u64> { table.get_cloned(item) }
+}
+
+fn bill(items: Vec<str>) -> u64 needs { Prices } {
+    let sum: u64 = 0
+    for item in items { sum += Prices.of(item) ?? 0 }
+    sum
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let table: Map<str, u64> = Map.new()
+    table.insert("tea", 3)
+    table.insert("cake", 5)
+    provide { Prices.Table(table) } {
+        std.sys.Stdio.eprintln("${bill(["tea", "cake", "tea"])}")
+    }
+}

@@ -1,0 +1,12 @@
+fn greet() -> str needs { std.sys.Env } {
+    let name = std.sys.Env.var("USER_NAME") ?? "stranger"
+    "Hello, $name"
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    provide { std.sys.Env.Test } {
+        std.sys.Stdio.eprintln(greet())
+        std.sys.Env.Test.set("USER_NAME", "Leo")
+        std.sys.Stdio.eprintln(greet())
+    }
+}

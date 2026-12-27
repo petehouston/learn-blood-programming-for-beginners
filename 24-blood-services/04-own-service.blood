@@ -1,0 +1,25 @@
+service Mailer {
+    fn send(to: str, text: str) -> ();
+}
+
+layer Mailer.Console: Mailer needs { std.sys.Stdio } {
+    fn send(to: str, text: str) -> () { std.sys.Stdio.eprintln("to $to: $text") }
+}
+
+layer Mailer.Silent: Mailer {
+    fn send(_to: str, _text: str) -> () { }
+}
+
+fn remind(customers: Vec<str>) -> u64 needs { Mailer } {
+    for c in customers { Mailer.send(c, "Your order is ready.") }
+    customers.len()
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let customers: Vec<str> = ["ana@example.com", "leo@example.com"]
+    provide { Mailer.Console } {
+        std.sys.Stdio.eprintln("${remind(customers)} sent")
+    }
+    let count = provide { Mailer.Silent } { remind(customers) }
+    std.sys.Stdio.eprintln("$count not really sent")
+}

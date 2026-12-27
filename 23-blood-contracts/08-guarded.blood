@@ -1,0 +1,12 @@
+type Percent = u64 where self <= 100
+
+fn bar(p: Percent) -> str { "#".repeat(p / 10) }
+
+fn show(n: u64) -> str {
+    if n <= 100 { bar(n) } else { "too much" }
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln(show(70))
+    std.sys.Stdio.eprintln(show(700))
+}

@@ -1,0 +1,15 @@
+fn split_evenly(items: Vec<str>, groups: u64) -> Vec<Vec<str>>
+    requires groups > 0
+{
+    let result: Vec<Vec<str>> = [[] for _ in 0..groups]
+    for i in 0..items.len() { result[i % groups].push(items[i].clone()) }
+
+    let total: u64 = 0
+    for g in result { total += g.len() }
+    assert total == items.len()
+    result
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln("${split_evenly(["Ana", "Leo", "Mia", "Tom", "Eva"], 2)}")
+}

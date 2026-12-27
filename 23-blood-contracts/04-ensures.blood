@@ -1,0 +1,11 @@
+fn discount(price: u64, percent: u64) -> u64
+    requires percent <= 100
+    ensures { result => result <= price }
+{
+    price - price * percent / 10
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln("${discount(200, 0)}")
+    std.sys.Stdio.eprintln("${discount(200, 5)}")
+}
