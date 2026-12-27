@@ -1,0 +1,9 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let items: Vec<(str, f64)> = [("Coffee", 3.5), ("Sandwich", 7.25), ("Juice", 12.0)]
+    for item in items {
+        let line = ""
+        std.text.push_pad_end(mut line, item.0, 12, std.text.Char(' '))
+        std.text.push_pad_start(mut line, std.text.fmt_f64_fixed(item.1, 2), 6, std.text.Char('.'))
+        std.sys.Stdio.write_out("$line\n")?
+    }
+}

@@ -1,0 +1,12 @@
+fn say(text: str) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("$text\n")?
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let word = "café"
+    say("${word.len()} bytes, ${std.text.char_count(word)} characters")?
+    for c in word.chars() {
+        say("${std.text.from_scalar(c)} is number ${c.to_u64()}")?
+    }
+    say("first byte: ${word.byte(0)}")?
+}

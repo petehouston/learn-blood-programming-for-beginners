@@ -1,0 +1,6 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let name = "Ana"
+    let cart: Vec<u64> = [12, 30, 7]
+    let line = "$name has ${cart.len()} items, the first costs ${cart[0]} dollars"
+    std.sys.Stdio.write_out("$line\n")?
+}

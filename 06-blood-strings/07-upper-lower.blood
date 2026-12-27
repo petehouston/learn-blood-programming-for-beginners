@@ -1,0 +1,11 @@
+fn say(text: str) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("$text\n")?
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let title = "Crème Brûlée"
+    say(std.text.upper(title))?
+    say(std.text.lower(title))?
+    say(std.text.ascii_upper_str(title))?
+    say("${std.text.eq_ignore_ascii_case("YES", "yes")}")?
+}

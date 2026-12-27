@@ -1,0 +1,18 @@
+fn say(text: str) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("$text\n")?
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let row = "Rome, 2873000 ,Italy"
+    let cells = row.split(",")
+    for cell in cells { say("[$cell] [${cell.trim()}]")? }
+
+    let clean = cells.map { cell => cell.trim() }
+    say(std.text.join(clean, " | "))?
+
+    let words = std.text.split_whitespace("  one   two three ")
+    say("${words.len()} words, the last is ${words[2]}")?
+
+    let pair = std.text.split_once("color=dark=blue", "=") ?? std.text.Pair { before: "", after: "" }
+    say("${pair.before} is ${pair.after}")?
+}

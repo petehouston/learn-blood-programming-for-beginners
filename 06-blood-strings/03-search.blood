@@ -1,0 +1,16 @@
+fn say(text: str) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("$text\n")?
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let file = "holiday-photo.jpg"
+    say("${file.contains("photo")} ${file.contains("Photo")}")?
+    say("${file.starts_with("holiday")} ${file.ends_with(".png")}")?
+    say("${file.count("o")} times the letter o")?
+
+    let dash = file.find("-") ?? 0
+    say("the dash is at position $dash")?
+    say("${file[0..dash]} and ${file[dash + 1..]}")?
+    say(file.replace("-", "_"))?
+    say(file.strip_suffix(".jpg") ?? file)?
+}
