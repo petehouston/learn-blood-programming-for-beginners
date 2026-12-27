@@ -1,0 +1,6 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let port = std.num.parse_u64("80a") ?? 8080
+    let names: Vec<str> = ["Ana"]
+    let second = names.get(1) ?? "nobody"
+    std.sys.Stdio.write_out("$port $second\n")?
+}

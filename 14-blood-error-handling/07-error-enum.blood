@@ -1,0 +1,34 @@
+@derive(Show)
+enum SignupError {
+    NameTooShort { min: u64 }
+    InvalidEmail
+    TooYoung { age: u64 }
+}
+
+fn check(name: str, email: str, age: u64) fails { SignupError } {
+    if name.len() < 3 { fail .NameTooShort(3) }
+    if !email.contains("@") { fail .InvalidEmail }
+    if age < 16 { fail .TooYoung(age) }
+}
+
+fn message(e: SignupError) -> str {
+    match e {
+        .NameTooShort(min) => "The name needs at least $min letters.",
+        .InvalidEmail => "That email address doesn't look right.",
+        .TooYoung(age) => "You are $age, and you have to be 16.",
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let people: Vec<(str, str, u64)> = [
+        ("Ana", "ana@example.com", 34),
+        ("Al", "al@example.com", 40),
+        ("Leo", "leo.example.com", 28),
+        ("Mia", "mia@example.com", 12),
+    ]
+    for p in people {
+        let result = try check(p.0, p.1, p.2)
+        let text = match result { .Ok(_) => "Welcome, ${p.0}!", .Err(e) => message(e) }
+        std.sys.Stdio.write_out("$text\n")?
+    }
+}

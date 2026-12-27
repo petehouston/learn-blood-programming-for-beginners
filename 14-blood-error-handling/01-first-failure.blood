@@ -1,0 +1,22 @@
+@derive(Show)
+struct NotEnough { missing: u64 }
+
+fn withdraw(balance: u64, amount: u64) -> u64 fails { NotEnough } {
+    if amount > balance {
+        fail NotEnough { missing: amount - balance }
+    }
+    balance - amount
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let after_rent = withdraw(900, 700) ?? 0
+    std.sys.Stdio.write_out("after the rent: $after_rent\n")?
+
+    let after_car = withdraw(after_rent, 5000) catch {
+        NotEnough { missing } => {
+            std.sys.Stdio.write_out("you need $missing more\n")?
+            after_rent
+        }
+    }
+    std.sys.Stdio.write_out("after the car: $after_car\n")?
+}

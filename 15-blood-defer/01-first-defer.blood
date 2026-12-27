@@ -1,0 +1,19 @@
+fn say(text: str) needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln(text)
+}
+
+fn cook(meal: str) -> bool needs { std.sys.Stdio } {
+    say("oven on")
+    defer say("oven off")
+    if meal == "salad" {
+        say("no oven needed")
+        return false
+    }
+    say("cooking $meal")
+    true
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let _pizza = cook("pizza")
+    let _salad = cook("salad")
+}

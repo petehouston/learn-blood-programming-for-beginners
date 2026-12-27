@@ -1,0 +1,25 @@
+@derive(Show)
+struct PaymentFailed {}
+
+fn say(text: str) needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln(text)
+}
+
+fn pay(money: u64, price: u64) fails { PaymentFailed } {
+    if money < price { fail PaymentFailed {} }
+}
+
+fn book(seat: str, money: u64) needs { std.sys.Stdio } fails { PaymentFailed } {
+    say("reserve $seat")
+    errdefer say("free $seat again")
+    pay(money, 30)?
+    say("send the ticket for $seat")
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    for order in [("A1", 50u64), ("A2", 10u64)] {
+        book(order.0, order.1) catch {
+            PaymentFailed {} => say("${order.0} was not booked")
+        }
+    }
+}

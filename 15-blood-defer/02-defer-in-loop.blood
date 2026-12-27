@@ -1,0 +1,13 @@
+fn say(text: str) needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln(text)
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    for guest in ["Ana", "Leo", "Mia"] {
+        say("open the door for $guest")
+        defer say("close the door")
+        if guest == "Leo" { continue }
+        say("welcome, $guest")
+    }
+    say("everybody is here")
+}

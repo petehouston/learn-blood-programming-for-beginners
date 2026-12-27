@@ -1,0 +1,9 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let good: Vec<f64> = []
+    let bad: Vec<str> = []
+    for text in ["3.5", "x", "12", "--"] {
+        let r = try std.num.parse_f64(text)
+        if r is .Ok(n) { good.push(n) } else { bad.push(text.clone()) }
+    }
+    std.sys.Stdio.write_out("${good.len()} numbers, not read: ${std.text.join(bad, ", ")}\n")?
+}

@@ -1,0 +1,17 @@
+fn average(a: str, b: str) -> f64 fails { std.Malformed } {
+    (std.num.parse_f64(a)? + std.num.parse_f64(b)?) / 2.0
+}
+
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    try {
+        std.sys.Stdio.eprintln("${average("4", "7.5")?}")
+        std.sys.Stdio.eprintln("${average("4", "seven")?}")
+        std.sys.Stdio.eprintln("never printed")
+        0
+    } catch {
+        std.Malformed { .. } => {
+            std.sys.Stdio.eprintln("that's not a number")
+            1
+        }
+    }
+}

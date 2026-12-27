@@ -1,0 +1,14 @@
+linear struct Order { id: u64 }
+
+fn Order.start(id: u64) -> Order { Order { id } }
+
+fn Order.finish(move o: Order) -> u64 {
+    let Order { id } = move o
+    id
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let order = Order.start(7)
+    let id = order.finish()
+    std.sys.Stdio.eprintln("order $id is done")
+}

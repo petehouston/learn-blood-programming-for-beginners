@@ -1,0 +1,22 @@
+fn parse_time(text: str) -> u64 fails { std.Malformed, std.Overflow, std.NotFound } {
+    let parts = std.text.split_once(text, ":")?
+    let hours = std.num.parse_u64(parts.before)?
+    let minutes = std.num.parse_u64(parts.after)?
+    hours * 60 + minutes
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    for text in ["8:30", "0830", "8:3x"] {
+        let minutes = parse_time(text) catch {
+            std.NotFound { .. } => {
+                std.sys.Stdio.write_out("$text has no colon\n")?
+                continue
+            }
+            std.Malformed { .. } | std.Overflow { .. } => {
+                std.sys.Stdio.write_out("$text is not a time\n")?
+                continue
+            }
+        }
+        std.sys.Stdio.write_out("$text is minute $minutes of the day\n")?
+    }
+}

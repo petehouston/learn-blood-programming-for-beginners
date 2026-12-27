@@ -45,6 +45,8 @@ Each folder has a README with the command and the output of every example. A few
 | 11 | [How to Use Structs in Blood](https://blog.petehouston.com/posts/blood-structs) | [`11-blood-structs`](11-blood-structs) | Fields, defaults, methods, copies, nesting, private fields |
 | 12 | [How to Use Enums in Blood](https://blog.petehouston.com/posts/blood-enums) | [`12-blood-enums`](12-blood-enums) | Variants, data in variants, match, Option, Result |
 | 13 | [Pattern Matching in Blood](https://blog.petehouston.com/posts/blood-pattern-matching) | [`13-blood-pattern-matching`](13-blood-pattern-matching) | match, guards, tuples, nested patterns, is, let else |
+| 14 | [Error Handling in Blood](https://blog.petehouston.com/posts/blood-error-handling) | [`14-blood-error-handling`](14-blood-error-handling) | fail, fails, ?, ??, catch, error types, Result, traps |
+| 15 | [How to Use Defer in Blood](https://blog.petehouston.com/posts/blood-defer) | [`15-blood-defer`](15-blood-defer) | defer, order, errdefer, linear values, limits |
 
 ## Having a question?
 

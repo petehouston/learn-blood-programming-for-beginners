@@ -1,0 +1,10 @@
+@derive(Show)
+struct NotReady { reason: str }
+
+fn start() fails { NotReady } {
+    fail NotReady { reason: "no config" }
+}
+
+pub fn main() fails { NotReady } {
+    start()?
+}

@@ -1,0 +1,11 @@
+struct NotEnough { missing: u64 }
+
+fn withdraw(balance: u64, amount: u64) -> u64 fails { NotEnough } {
+    if amount > balance { fail NotEnough { missing: amount - balance } }
+    balance - amount
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let rest = withdraw(100, 30)
+    std.sys.Stdio.write_out("$rest\n")?
+}

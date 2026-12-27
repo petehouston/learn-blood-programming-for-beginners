@@ -1,0 +1,8 @@
+fn write_line(path: str) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let file = std.sys.Fs.open(path, std.sys.OpenHow.Truncate)?
+    std.sys.Fs.write_all(file, "hello\n")?
+}
+
+pub fn main() needs { std.sys.Fs } fails { std.sys.IoError } {
+    write_line("note.txt")?
+}
