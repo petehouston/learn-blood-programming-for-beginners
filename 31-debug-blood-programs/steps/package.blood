@@ -1,0 +1,5 @@
+Package {
+    name: "steps"
+    version: "0.1.0"
+    entry: "steps.main"
+}

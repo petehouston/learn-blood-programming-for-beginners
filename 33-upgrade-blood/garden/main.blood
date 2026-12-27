@@ -1,0 +1,7 @@
+namespace garden;
+
+fn greet() -> str { "hello, garden" }
+
+pub fn main() needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln(greet())
+}

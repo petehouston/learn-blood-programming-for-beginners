@@ -1,0 +1,15 @@
+namespace words
+
+fn longest(words: Vec<str>) -> str {
+    let best = ""
+    for w in words {
+        if w.len() > best.len() { best = w.clone() }
+    }
+    best
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Fs } {
+    let words: Vec<str> = ["tea", "sandwich", "cake"]
+    let limit = 10u64
+    std.sys.Stdio.eprintln(longest(words))
+}

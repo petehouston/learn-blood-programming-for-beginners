@@ -1,0 +1,13 @@
+struct Item { name: str, cents: u64, count: u64 }
+
+fn subtotal(item: Item) -> u64 { dbg(item.cents) * dbg(item.count) }
+
+pub fn main() needs { std.sys.Stdio } {
+    let order: Vec<Item> = [
+        Item { name: "tea", cents: 250, count: 2 },
+        Item { name: "cake", cents: 420, count: 0 },
+    ]
+    let sum: u64 = 0
+    for item in order { sum += subtotal(item) }
+    std.sys.Stdio.eprintln("total: $sum")
+}

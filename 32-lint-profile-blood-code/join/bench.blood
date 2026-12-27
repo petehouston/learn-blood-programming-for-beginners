@@ -1,0 +1,15 @@
+namespace join
+
+pub fn bench_new(mut b: std.perf.Bencher) -> u64 {
+    let words: Vec<str> = ["word" for _ in 0..200]
+    let sum: u64 = 0
+    while b.step() { sum = sum.wrapping_add(join_new(words).len()) }
+    sum
+}
+
+pub fn bench_push(mut b: std.perf.Bencher) -> u64 {
+    let words: Vec<str> = ["word" for _ in 0..200]
+    let sum: u64 = 0
+    while b.step() { sum = sum.wrapping_add(join_push(words).len()) }
+    sum
+}

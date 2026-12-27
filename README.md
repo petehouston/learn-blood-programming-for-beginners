@@ -62,6 +62,9 @@ Each folder has a README with the command and the output of every example. A few
 | 28 | [How to Write Unit Tests in Blood](https://blog.petehouston.com/posts/blood-unit-tests) | [`28-blood-unit-tests`](28-blood-unit-tests) | test, assert, failing tests, tables, test layers, blood test |
 | 29 | [How to Write Property Tests in Blood](https://blog.petehouston.com/posts/blood-property-tests) | [`29-blood-property-tests`](29-blood-property-tests) | verify.property, random input, shrinking, replay, comparing two versions |
 | 30 | [How to Run Code Concurrently in Blood](https://blog.petehouston.com/posts/blood-concurrency) | [`30-blood-concurrency`](30-blood-concurrency) | PoolTasks, scope, fork, all, race, timeouts, par_map, Mutex, Atomic, channels |
+| 31 | [How to Debug a Blood Program](https://blog.petehouston.com/posts/debug-blood-programs) | [`31-debug-blood-programs`](31-debug-blood-programs) | traps, backtraces, dbg, assert, gdb |
+| 32 | [How to Lint and Profile Blood Code](https://blog.petehouston.com/posts/lint-profile-blood-code) | [`32-lint-profile-blood-code`](32-lint-profile-blood-code) | blood lint, --fix, blood bench, blood profile, faster code |
+| 33 | [How to Upgrade Blood to a New Version](https://blog.petehouston.com/posts/upgrade-blood) | [`33-upgrade-blood`](33-upgrade-blood) | blood update, toolchains, pinning, blood rewrite, going back |
 
 ## Having a question?
 

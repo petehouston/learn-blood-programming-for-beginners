@@ -1,0 +1,21 @@
+namespace join
+
+pub fn join_new(words: Vec<str>) -> str {
+    let out = ""
+    for w in words { out = "$out$w " }
+    out
+}
+
+pub fn join_push(words: Vec<str>) -> str {
+    let out = ""
+    for w in words {
+        out.push(w)
+        out.push(" ")
+    }
+    out
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let words: Vec<str> = ["word" for _ in 0..20_000]
+    std.sys.Stdio.eprintln("${join_new(words).len()} ${join_push(words).len()}")
+}

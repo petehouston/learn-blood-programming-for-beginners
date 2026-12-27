@@ -1,0 +1,5 @@
+Package {
+    name: "join"
+    version: "0.1.0"
+    entry: "join.main"
+}

@@ -1,0 +1,12 @@
+namespace steps
+
+fn step(x: u64, y: u64) -> u64 {
+    let z = x * 2
+    z + y
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let sum: u64 = 0
+    for i in 1..5 { sum = step(sum, i) }
+    std.sys.Stdio.eprintln("$sum")
+}
