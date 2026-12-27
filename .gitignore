@@ -1,0 +1,16 @@
+.blood/
+*.wasm
+*.a
+*.db
+*.db-*
+todo.json
+best.txt
+words.h
+/01-install-blood-first-program/hello/greeter
+/31-debug-blood-programs/steps/steps
+/41-call-c-from-blood/words/host
+/44-blood-number-guessing-game/guess/guess
+/45-blood-word-frequency-counter/words/words
+/46-blood-todo-app/todo/todo
+/47-blood-rest-api/notes/server
+/48-blood-desktop-app/tea/tea
