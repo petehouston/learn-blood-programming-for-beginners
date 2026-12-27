@@ -1,0 +1,13 @@
+fn longest(words: Vec<str>) -> view str {
+    let best: u64 = 0
+    for i in 0..words.len() {
+        if words[i].len() > words[best].len() { best = i }
+    }
+    words[best]
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let words: Vec<str> = ["sun", "thunder", "rain"]
+    let word = longest(words)
+    std.sys.Stdio.write_out("$word\n")?
+}

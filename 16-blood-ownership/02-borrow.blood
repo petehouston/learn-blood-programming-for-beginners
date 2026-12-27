@@ -1,0 +1,11 @@
+fn total(prices: Vec<u64>) -> u64 {
+    let sum: u64 = 0
+    for p in prices { sum += p }
+    sum
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let prices: Vec<u64> = [12, 30, 7]
+    let sum = total(prices)
+    std.sys.Stdio.write_out("${prices.len()} prices, sum $sum\n")?
+}

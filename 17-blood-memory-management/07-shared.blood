@@ -1,0 +1,7 @@
+pub fn main() needs { std.sys.Stdio } {
+    let settings = Shared.new("dark theme")
+    let second = settings.share()
+    std.sys.Stdio.eprintln("${second.with { text => text.len() }} letters, ${settings.strong_count()} holders")
+    settings.release()
+    second.release()
+}

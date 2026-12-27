@@ -1,0 +1,12 @@
+fn say(text: str) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("$text\n")?
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let names: Vec<str> = ["Ana", "Leo"]
+    {
+        let numbers: Vec<u64> = [1, 2, 3]
+        say("${numbers.len()} numbers")?
+    }
+    say("${names.len()} names")?
+}

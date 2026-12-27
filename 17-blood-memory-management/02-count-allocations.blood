@@ -1,0 +1,23 @@
+fn report(label: str, before: u64) needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln("$label: ${std.perf.heap_allocs() - before}")
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let t0 = std.perf.heap_allocs()
+    let numbers: Vec<u64> = [1, 2, 3]
+    report("make a list", t0)
+
+    let t1 = std.perf.heap_allocs()
+    let copy = numbers.clone()
+    report("clone it", t1)
+
+    let t2 = std.perf.heap_allocs()
+    let short = "tea ".repeat(3)
+    report("a short text", t2)
+
+    let t3 = std.perf.heap_allocs()
+    let long = "tea ".repeat(30)
+    report("a long text", t3)
+
+    std.sys.Stdio.eprintln("${copy.len()} ${short.len()} ${long.len()}")
+}

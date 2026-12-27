@@ -1,0 +1,8 @@
+struct Folder { name: str, parent: Folder }
+
+fn depth(f: Folder) -> u64 { 1 + depth(f.parent) }
+
+pub fn main() needs { std.sys.Stdio } {
+    let known: Option<Folder> = .None
+    if known is .Some(f) { std.sys.Stdio.eprintln("${depth(f)}") }
+}

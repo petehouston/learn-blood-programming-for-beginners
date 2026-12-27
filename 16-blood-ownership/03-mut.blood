@@ -1,0 +1,9 @@
+fn add_tax(mut prices: Vec<u64>, percent: u64) {
+    for p in mut prices { p += p * percent / 100 }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let prices: Vec<u64> = [100, 200]
+    add_tax(mut prices, 8)
+    std.sys.Stdio.write_out("${prices[0]} ${prices[1]}\n")?
+}

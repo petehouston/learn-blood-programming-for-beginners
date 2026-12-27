@@ -1,0 +1,6 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let names: Vec<str> = ["Ana", "Leo"]
+    let first = names[0]
+    names.push("Mia")
+    std.sys.Stdio.write_out("$first\n")?
+}

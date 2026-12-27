@@ -1,0 +1,13 @@
+pub fn main() needs { std.sys.Stdio } {
+    let before = std.perf.heap_allocs()
+    let grown: Vec<u64> = []
+    for i in 0..1000u64 { grown.push(i) }
+    let middle = std.perf.heap_allocs()
+
+    let planned: Vec<u64> = Vec.with_capacity(1000)
+    for i in 0..1000u64 { planned.push(i) }
+    let after = std.perf.heap_allocs()
+
+    std.sys.Stdio.eprintln("grown: ${middle - before} allocations, room for ${grown.cap()}")
+    std.sys.Stdio.eprintln("planned: ${after - middle} allocation, room for ${planned.cap()}")
+}

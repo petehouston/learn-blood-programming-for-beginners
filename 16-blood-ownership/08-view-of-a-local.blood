@@ -1,0 +1,8 @@
+fn line(width: u64) -> view str {
+    let text = "-".repeat(width)
+    text
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${line(30)}\n")?
+}

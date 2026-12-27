@@ -1,0 +1,21 @@
+struct Folder { name: str, children: Vec<Folder> = [] }
+
+fn Folder.show(f: Folder, depth: u64) needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln("${"  ".repeat(depth)}${f.name}")
+    for child in f.children { child.show(depth + 1) }
+}
+
+fn Folder.count(f: Folder) -> u64 {
+    let n: u64 = 1
+    for child in f.children { n += child.count() }
+    n
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let home = Folder { name: "home", children: [
+        Folder { name: "music" },
+        Folder { name: "pictures", children: [Folder { name: "2025" }, Folder { name: "2026" }] },
+    ] }
+    home.show(0)
+    std.sys.Stdio.eprintln("${home.count()} folders")
+}

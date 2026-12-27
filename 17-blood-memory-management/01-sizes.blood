@@ -1,0 +1,9 @@
+struct Point { x: f64, y: f64 }
+
+pub fn main() needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln("bool   ${std.mem.size_of<bool>()}")
+    std.sys.Stdio.eprintln("u64    ${std.mem.size_of<u64>()}")
+    std.sys.Stdio.eprintln("Point  ${std.mem.size_of<Point>()}")
+    std.sys.Stdio.eprintln("str    ${std.mem.size_of<str>()}")
+    std.sys.Stdio.eprintln("list   ${std.mem.size_of<Vec<u64>>()}")
+}

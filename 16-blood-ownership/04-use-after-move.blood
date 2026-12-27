@@ -1,0 +1,11 @@
+struct Team { name: str, members: Vec<str> }
+
+fn Team.new(move name: str, move members: Vec<str>) -> Team {
+    Team { name, members }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let people: Vec<str> = ["Ana", "Leo"]
+    let team = Team.new("Red", move people)
+    std.sys.Stdio.write_out("${team.name} has ${people.len()} members\n")?
+}

@@ -1,0 +1,8 @@
+struct Team { name: str, members: Vec<str> }
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let people: Vec<str> = ["Ana", "Leo"]
+    let team = Team { name: "Red", members: people.clone() }
+    people.push("Mia")
+    std.sys.Stdio.write_out("${team.members.len()} in the team, ${people.len()} people\n")?
+}
