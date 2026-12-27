@@ -73,8 +73,8 @@ pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Fs } {
         list.Problem.NoSuchTask { id } => "There's no task $id.",
         list.Problem.AlreadyDone { id } => "Task $id is already done.",
         BadDate { text } => "'$text' isn't a date. Write it like 2027-01-05.",
-        std.json.Bad { .. } => "$FILE is damaged. Nothing was changed.",
-        std.Malformed { .. } => "$FILE isn't a text file. Nothing was changed.",
+        std.json.Bad { .. } => "The file $FILE is damaged. Nothing was changed.",
+        std.Malformed { .. } => "The file $FILE isn't a text file. Nothing was changed.",
         std.sys.IoError { .. } => "Can't read or write $FILE.",
         usage => return cli.report(usage),
     }
