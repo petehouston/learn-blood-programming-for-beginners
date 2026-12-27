@@ -1,0 +1,19 @@
+namespace shop
+
+pub fn main() needs { std.sys.Stdio, std.sys.Fs } fails { bsqlite.Error } {
+    let db = bsqlite.Database.open_rw("shop.db")?
+    defer bsqlite.Database.close(move db)
+    store.prepare(mut db)?
+
+    for (name, cents) in [("tea", 250i64), ("cake", 420), ("juice", 305)] {
+        let id: Option<i64> = try store.add(mut db, name, cents)
+        match id {
+            .Some(n) => std.sys.Stdio.eprintln("added $name with id $n"),
+            .None => std.sys.Stdio.eprintln("$name is already there"),
+        }
+    }
+
+    for item in store.cheaper_than(mut db, 400)? {
+        std.sys.Stdio.eprintln("${item.id}: ${item.name} costs ${item.cents} cents")
+    }
+}

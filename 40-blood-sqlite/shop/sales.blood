@@ -1,0 +1,35 @@
+namespace shop.sales
+
+pub fn prepare(mut db: bsqlite.Database) needs { std.sys.Fs } fails { bsqlite.Error } {
+    let _a = db.exec("CREATE TABLE stock (name TEXT PRIMARY KEY, count INTEGER NOT NULL CHECK (count >= 0))")?
+    let _b = db.exec("CREATE TABLE sales (name TEXT NOT NULL, count INTEGER NOT NULL)")?
+    let _c = db.exec("INSERT INTO stock VALUES ('tea', 5)")?
+}
+
+pub fn sell(mut db: bsqlite.Database, name: str, count: i64) needs { std.sys.Fs } fails { bsqlite.Error } {
+    db.transaction { mut t =>
+        let sale: Vec<bsqlite.OwnedVal> = [bsqlite.OwnedVal.text(name), bsqlite.OwnedVal.Int(count)]
+        let _a = t.exec_params("INSERT INTO sales (name, count) VALUES (?1, ?2)", sale)?
+        let _b = t.exec_params("UPDATE stock SET count = count - ?2 WHERE name = ?1", sale)?
+    }?
+}
+
+pub fn count_of(mut db: bsqlite.Database, sql: str) -> i64 needs { std.sys.Fs } fails { bsqlite.Error } {
+    shop.store.number(db.query(sql)?, 0, 0)
+}
+
+test "a sale changes both tables or none" {
+    provide { std.sys.MemFs } {
+        let db = bsqlite.Database.open_memory_rw()?
+        defer bsqlite.Database.close(move db)
+        prepare(mut db)?
+
+        sell(mut db, "tea", 2)?
+        assert count_of(mut db, "SELECT count FROM stock WHERE name = 'tea'")? == 3
+
+        let too_many = try sell(mut db, "tea", 10)
+        assert too_many is .Err(_)
+        assert count_of(mut db, "SELECT count FROM stock WHERE name = 'tea'")? == 3
+        assert count_of(mut db, "SELECT count(*) FROM sales")? == 1
+    }
+}

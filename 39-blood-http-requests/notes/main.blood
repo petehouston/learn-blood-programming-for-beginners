@@ -1,0 +1,22 @@
+namespace notes
+
+@derive(std.Json)
+struct Draft { text: str }
+
+@derive(std.Json)
+struct Note { id: u64, text: str }
+
+fn add(text: str) -> Note needs { http.Client } fails { http.ClientError, http.InvalidHeader } {
+    let request = http.ClientRequest.post("https://notes.example.com/notes")
+        .with_header("Accept-Language", "en")?
+        .with_json(Draft { text: text.clone() })
+    http.Client.execute(request)?.filter_status_ok()?.json<Note>()?
+}
+
+pub fn main() needs { std.sys.Stdio } fails { http.ClientError, http.InvalidHeader } {
+    provide { http.Client.Stub(.empty()) } {
+        http.ClientStubCtrl.on_post("/notes", 201, r#"{"id": 7, "text": "buy tea"}"#)
+        let note = add("buy tea")?
+        std.sys.Stdio.eprintln("note ${note.id}: ${note.text}")
+    }
+}

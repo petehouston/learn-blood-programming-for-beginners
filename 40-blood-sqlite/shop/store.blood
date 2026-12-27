@@ -1,0 +1,39 @@
+namespace shop.store
+
+pub struct Item { id: i64, name: str, cents: i64 }
+
+pub fn prepare(mut db: bsqlite.Database) needs { std.sys.Fs } fails { bsqlite.Error } {
+    let _done = db.exec("CREATE TABLE IF NOT EXISTS items (
+        id INTEGER PRIMARY KEY,
+        name TEXT NOT NULL UNIQUE,
+        cents INTEGER NOT NULL
+    )")?
+}
+
+pub fn add(mut db: bsqlite.Database, name: str, cents: i64) -> i64 needs { std.sys.Fs } fails { bsqlite.Error } {
+    let values: Vec<bsqlite.OwnedVal> = [bsqlite.OwnedVal.text(name), bsqlite.OwnedVal.Int(cents)]
+    let _count = db.exec_params("INSERT INTO items (name, cents) VALUES (?, ?)", values)?
+    db.last_insert_rowid()
+}
+
+pub fn cheaper_than(mut db: bsqlite.Database, cents: i64) -> Vec<Item> needs { std.sys.Fs } fails { bsqlite.Error } {
+    let limit: Vec<bsqlite.OwnedVal> = [bsqlite.OwnedVal.Int(cents)]
+    let rows = db.query_params("SELECT id, name, cents FROM items WHERE cents < ? ORDER BY name", limit)?
+    [read_item(rows, i) for i in 0..rows.len()]
+}
+
+priv fn read_item(rows: bsqlite.RowSet, row: u64) -> Item {
+    Item {
+        id: number(rows, row, 0),
+        name: text(rows, row, 1),
+        cents: number(rows, row, 2),
+    }
+}
+
+pub fn number(rows: bsqlite.RowSet, row: u64, column: u64) -> i64 {
+    if rows.cell(row, column) is .Some(value) { value.as_i64() ?? 0 } else { 0 }
+}
+
+pub fn text(rows: bsqlite.RowSet, row: u64, column: u64) -> str {
+    if rows.cell(row, column) is .Some(value) { value.as_str() ?? "" } else { "" }
+}

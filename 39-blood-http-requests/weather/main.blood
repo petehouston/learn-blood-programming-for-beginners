@@ -1,0 +1,39 @@
+namespace weather
+
+@derive(std.Json)
+struct Report { city: str, temperature: f64, sky: str }
+
+fn fetch(city: str) -> Report needs { http.Client } fails { http.ClientError } {
+    let request = http.ClientRequest.get("http://localhost:8000/$city.json")
+    http.Client.execute(request)?.filter_status_ok()?.json<Report>()?
+}
+
+fn describe(city: str) -> str needs { http.Client } {
+    match try { fetch(city)? } {
+        .Ok(r) => "${r.city}: ${r.temperature} degrees, ${r.sky}",
+        .Err(.Response { status, .. }) => "$city: the server answers with $status",
+        .Err(.Request { .. }) => "$city: the server can't be reached",
+    }
+}
+
+pub fn main() {
+    let local = http.ClientFetchConfig { allow_http: true, allow_private_ips: true }
+    provide { std.sys.Host, http.DnsLookup, http.ClientFetch(local) } {
+        std.sys.Stdio.eprintln(describe("oslo"))
+        std.sys.Stdio.eprintln(describe("atlantis"))
+    }
+}
+
+test "reads the report" {
+    provide { http.Client.Stub(.empty()) } {
+        http.ClientStubCtrl.on_get("/rome.json", 200, r#"{"city": "Rome", "temperature": 18, "sky": "sun"}"#)
+        assert describe("rome") == "Rome: 18.0 degrees, sun"
+    }
+}
+
+test "says when a city is unknown" {
+    provide { http.Client.Stub(.empty()) } {
+        http.ClientStubCtrl.on_get("/atlantis.json", 404, "")
+        assert describe("atlantis") == "atlantis: the server answers with 404"
+    }
+}

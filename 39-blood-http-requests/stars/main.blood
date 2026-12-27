@@ -1,0 +1,25 @@
+namespace stars
+
+@derive(std.Json)
+struct Repo { full_name: str, stargazers_count: u64 }
+
+fn stars(name: str) -> Repo needs { http.Client } fails { http.ClientError, http.InvalidHeader } {
+    let request = http.ClientRequest.get("https://api.github.com/repos/$name")
+        .with_header("User-Agent", "blood-stars-example")?
+        .with_timeout(http.ClientTimeout { total_ms: 5_000 })
+    http.Client.execute(request)?.filter_status_ok()?.json<Repo>()?
+}
+
+pub fn main() fails { http.ClientError, http.InvalidHeader } {
+    provide { http.Client.Host } {
+        let repo = stars("anomalyco/blood")?
+        std.sys.Stdio.eprintln("${repo.full_name} has ${repo.stargazers_count} stars")
+    }
+}
+
+test "reads the number of stars" {
+    provide { http.Client.Stub(.empty()) } {
+        http.ClientStubCtrl.on_get("/repos/ana/engine", 200, r#"{"full_name": "ana/engine", "stargazers_count": 5}"#)
+        assert stars("ana/engine")?.stargazers_count == 5
+    }
+}

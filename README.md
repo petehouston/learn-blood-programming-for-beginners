@@ -70,6 +70,8 @@ Each folder has a README with the command and the output of every example. A few
 | 36 | [How to Read Command Line Arguments in Blood](https://blog.petehouston.com/posts/blood-command-line-arguments) | [`36-blood-command-line-arguments`](36-blood-command-line-arguments) | std.os.args, cli.Command, options, flags, subcommands, exit codes |
 | 37 | [How to Read and Write JSON in Blood](https://blog.petehouston.com/posts/blood-json) | [`37-blood-json`](37-blood-json) | std.Json, encode, decode, attributes, errors, std.json.Value |
 | 38 | [How to Work With Dates and Times in Blood](https://blog.petehouston.com/posts/blood-dates-times) | [`38-blood-dates-times`](38-blood-dates-times) | Date, Timestamp, Duration, parsing, formatting, offsets, Timer |
+| 39 | [How to Send HTTP Requests in Blood](https://blog.petehouston.com/posts/blood-http-requests) | [`39-blood-http-requests`](39-blood-http-requests) | http client, JSON, POST, errors, timeouts, stub |
+| 40 | [How to Use SQLite in Blood](https://blog.petehouston.com/posts/blood-sqlite) | [`40-blood-sqlite`](40-blood-sqlite) | bsqlite, tables, parameters, rows, transactions, tests |
 
 ## Having a question?
 
