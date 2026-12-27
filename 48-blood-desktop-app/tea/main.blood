@@ -1,0 +1,93 @@
+namespace tea
+
+@derive(Copy, Eq, Show)
+enum Msg { Choose(u64), Start, Stop, Tick(u64) }
+
+@derive(Copy)
+struct State {
+    total: u64 = 180
+    left: u64 = 180
+    running: bool = false
+    round: u64 = 0
+}
+
+fn clock(seconds: u64) -> str {
+    let s = seconds % 60
+    if s < 10 { "${seconds / 60}:0$s" } else { "${seconds / 60}:$s" }
+}
+
+fn draw(s: State, mut v: ui.View<Msg>) {
+    let t = ui.Theme.dark()
+    let root = v.style(ui.Style { bg: .Some(t.bg), pad: ui.Insets.all(28.0) })
+    let big = v.style(ui.Style { font: ui.Font.sized(64.0, ui.FACE_SEMIBOLD) })
+    let muted = v.style(ui.Style { color: .Some(t.muted) })
+    let track = ui.Style { corners: .Capsule, bg: .Some(t.border), clip_children: true }
+    let fill = ui.Style { corners: .Capsule, bg: .Some(t.accent) }
+    let done = 304.0 * (s.total - s.left).to_f32() / s.total.to_f32()
+
+    v.col("root", ui.Box { h: .Fill, gap: 20.0, align: .Center, style: root }) { mut v =>
+        v.row("teas", ui.Box { gap: 8.0 }) { mut v =>
+            v.button("green", "Green 2 min", .Choose(120))
+            v.button("black", "Black 3 min", .Choose(180))
+            v.button("herbal", "Herbal 6 min", .Choose(360))
+        }
+        v.text("time", clock(s.left), big)
+        v.col("track", ui.Box { h: .Fixed(8.0), style: v.style(track) }) { mut v =>
+            v.rect("fill", ui.Box { w: .Fixed(done), h: .Fill, style: v.style(fill) })
+        }
+        let message = if s.left == 0 { "Your tea is ready!" } else if s.running { "Please wait" } else { "Choose a tea" }
+        v.text("message", message, muted)
+        let kind = ui.kit.ButtonStyle { kind: .Primary, size: .Lg, fill: true, disabled: s.left == 0 }
+        if s.running { ui.kit.button(mut v, "stop", "Stop", kind, .Dark, .Stop) }
+        else { ui.kit.button(mut v, "start", "Start", kind, .Dark, .Start) }
+    }
+}
+
+fn on(mut s: State, move msg: Msg, move cmds: ui.Cmds<Msg>) -> ui.Cmds<Msg> {
+    match msg {
+        .Choose(seconds) => { s = State { total: seconds, left: seconds, round: s.round + 1 } }
+        .Start => {
+            s.running = true
+            s.round += 1
+            cmds.after(std.time.seconds(1), .Tick(s.round))
+        }
+        .Stop => s.running = false
+        .Tick(round) => {
+            if s.running && round == s.round {
+                s.left -= 1
+                if s.left > 0 { cmds.after(std.time.seconds(1), .Tick(round)) } else { s.running = false }
+            }
+        }
+    }
+    move cmds
+}
+
+pub fn main() -> u8 {
+    provide { ui.WindowHost } { ui.run("Tea timer", 360.0, 320.0, State {}, draw, on) }
+}
+
+test "the clock" {
+    assert clock(180) == "3:00"
+    assert clock(65) == "1:05"
+    assert clock(0) == "0:00"
+}
+
+test "pressing Start begins the countdown" {
+    let s = State {}
+    let w = ui.Scene.open<Msg>(64, 360.0, 320.0)
+    let shell = ui.FakeShell {}
+    let _ = w.step_with(s, mut shell, ui.OutlineText {}, draw)
+    w.input_with(mut s, .Activate { id: ui.key("root").child("start") }, draw, on)
+    assert s.running
+}
+
+test "ticks count down" {
+    let s = State { total: 2, left: 2 }
+    let _ = on(mut s, .Start, ui.Cmds.new<Msg>())
+    let _ = on(mut s, .Tick(s.round), ui.Cmds.new<Msg>())
+    assert s.left == 1
+    let _ = on(mut s, .Tick(99), ui.Cmds.new<Msg>())
+    assert s.left == 1
+    let _ = on(mut s, .Tick(s.round), ui.Cmds.new<Msg>())
+    assert s.left == 0 && !s.running
+}

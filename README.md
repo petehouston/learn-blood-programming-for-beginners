@@ -79,6 +79,7 @@ Each folder has a README with the command and the output of every example. A few
 | 45 | [Build a Word Frequency Counter in Blood](https://blog.petehouston.com/posts/blood-word-frequency-counter) | [`45-blood-word-frequency-counter`](45-blood-word-frequency-counter) | A complete project: text, maps, sorting, arguments, tasks |
 | 46 | [Build a To Do App for the Terminal in Blood](https://blog.petehouston.com/posts/blood-todo-app) | [`46-blood-todo-app`](46-blood-todo-app) | A complete project: commands, dates, JSON, errors, tests |
 | 47 | [How to Build a REST API in Blood](https://blog.petehouston.com/posts/blood-rest-api) | [`47-blood-rest-api`](47-blood-rest-api) | A complete project: a server with routes, storage and tests |
+| 48 | [Build a Desktop App in Blood](https://blog.petehouston.com/posts/blood-desktop-app) | [`48-blood-desktop-app`](48-blood-desktop-app) | A complete project: a window, state, messages, a timer |
 
 ## Having a question?
 
