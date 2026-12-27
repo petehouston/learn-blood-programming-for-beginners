@@ -1,0 +1,10 @@
+enum Light { Red, Yellow, Green }
+
+fn action(light: Light) -> str {
+    match light {
+        .Red => "stop",
+        .Green => "go",
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } { std.sys.Stdio.eprintln(action(.Red)) }

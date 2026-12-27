@@ -1,0 +1,9 @@
+fn add_tax(prices: Vec<u64>) {
+    for i in 0..prices.len() { prices[i] += prices[i] / 5 }
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    let prices: Vec<u64> = [100, 200]
+    add_tax(prices)
+    std.sys.Stdio.eprintln("$prices")
+}

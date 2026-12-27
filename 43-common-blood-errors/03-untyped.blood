@@ -1,0 +1,4 @@
+pub fn main() needs { std.sys.Stdio } {
+    let cases = [(100, 90), (5, 3)]
+    for (a, b) in cases { std.sys.Stdio.eprintln("${a - b}") }
+}

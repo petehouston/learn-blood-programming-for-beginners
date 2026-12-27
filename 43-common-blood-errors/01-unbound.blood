@@ -1,0 +1,4 @@
+pub fn main() needs { std.sys.Stdio } {
+    let price = 250u64
+    std.sys.Stdio.eprintln("${prise * 2}")
+}

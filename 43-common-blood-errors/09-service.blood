@@ -1,0 +1,7 @@
+fn log(text: str) {
+    std.sys.Stdio.eprintln("log: $text")
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    log("started")
+}

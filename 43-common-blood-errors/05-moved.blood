@@ -1,0 +1,7 @@
+fn send(move letter: Vec<str>) -> u64 { letter.len() }
+
+pub fn main() needs { std.sys.Stdio } {
+    let letter: Vec<str> = ["Dear Ana", "see you soon"]
+    let lines = send(move letter)
+    std.sys.Stdio.eprintln("$lines lines, first: ${letter[0]}")
+}

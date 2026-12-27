@@ -1,0 +1,6 @@
+fn double(n: u64) -> u64 { n * 2 }
+
+pub fn main() needs { std.sys.Stdio } {
+    let text = "21"
+    std.sys.Stdio.eprintln("${double(text)}")
+}

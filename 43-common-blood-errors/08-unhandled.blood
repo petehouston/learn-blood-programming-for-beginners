@@ -1,0 +1,7 @@
+fn read_age(text: str) -> u64 {
+    std.text.parse_u64(text)
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln("${read_age("34")}")
+}

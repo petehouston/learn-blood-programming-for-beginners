@@ -1,0 +1,5 @@
+pub fn main() needs { std.sys.Stdio } {
+    let name = "Ana"
+    let greeting = "Hello, " + name
+    std.sys.Stdio.eprintln(greeting)
+}

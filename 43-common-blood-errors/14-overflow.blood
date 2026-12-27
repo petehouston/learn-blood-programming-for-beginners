@@ -1,0 +1,3 @@
+fn left(stock: u64, sold: u64) -> u64 { stock - sold }
+
+pub fn main() needs { std.sys.Stdio } { std.sys.Stdio.eprintln("${left(3, 5)}") }

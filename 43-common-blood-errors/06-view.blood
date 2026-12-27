@@ -1,0 +1,6 @@
+fn first(names: Vec<str>) -> str { names[0] }
+
+pub fn main() needs { std.sys.Stdio } {
+    let names: Vec<str> = ["Ana", "Leo"]
+    std.sys.Stdio.eprintln(first(names))
+}
