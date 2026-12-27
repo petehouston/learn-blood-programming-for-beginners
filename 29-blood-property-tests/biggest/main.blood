@@ -1,0 +1,12 @@
+namespace biggest
+
+pub fn biggest(list: Vec<u64>) -> u64 requires list.len() > 0 {
+    let best = list[0]
+    for x in list { if x > best { best = x } }
+    best
+}
+
+test "finds the biggest number" {
+    assert biggest([3, 9, 4]) == 9
+    assert biggest([7]) == 7
+}

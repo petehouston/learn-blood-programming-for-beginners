@@ -1,0 +1,16 @@
+namespace store.discount
+
+pub struct TooMuch { percent: u64 }
+
+pub fn reduce(cents: u64, percent: u64) -> u64 fails { TooMuch } {
+    if percent > 100 { fail TooMuch { percent } }
+    cents - cents * percent / 100
+}
+
+test "takes ten percent off" {
+    assert reduce(1000, 10)? == 900
+}
+
+test "zero percent changes nothing" {
+    assert reduce(1000, 0)? == 1000
+}

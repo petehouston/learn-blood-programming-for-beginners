@@ -59,6 +59,8 @@ Each folder has a README with the command and the output of every example. A few
 | 25 | [How to Work With Bytes in Blood](https://blog.petehouston.com/posts/blood-bytes) | [`25-blood-bytes`](25-blood-bytes) | u8, slices, Bytes, UTF-8, hex, binary formats |
 | 26 | [How to Organize Blood Code With Namespaces](https://blog.petehouston.com/posts/blood-namespaces) | [`26-blood-namespaces`](26-blood-namespaces) | namespace, pub, priv, several files, several programs |
 | 27 | [How to Manage Packages in Blood](https://blog.petehouston.com/posts/manage-blood-packages) | [`27-manage-blood-packages`](27-manage-blood-packages) | blood pkg, package.blood, lock file, caps, workspaces |
+| 28 | [How to Write Unit Tests in Blood](https://blog.petehouston.com/posts/blood-unit-tests) | [`28-blood-unit-tests`](28-blood-unit-tests) | test, assert, failing tests, tables, test layers, blood test |
+| 29 | [How to Write Property Tests in Blood](https://blog.petehouston.com/posts/blood-property-tests) | [`29-blood-property-tests`](29-blood-property-tests) | verify.property, random input, shrinking, replay, comparing two versions |
 
 ## Having a question?
 

@@ -1,0 +1,5 @@
+fn reduce(cents: u64, percent: u64) -> u64 { cents - cents * percent / 100 }
+
+test "rounds in favor of the customer" {
+    assert reduce(999, 10) == 899
+}

@@ -1,0 +1,4 @@
+test "a table with a mistake" {
+    let cases: Vec<(u64, u64)> = [(2, 4), (3, 9), (4, 15)]
+    for (n, want) in cases { std.test.assert_eq("square of $n", n * n, want) }
+}

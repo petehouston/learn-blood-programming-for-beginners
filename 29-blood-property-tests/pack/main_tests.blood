@@ -1,0 +1,10 @@
+namespace pack
+
+test "unpacking restores the text" {
+    let letters: Vec<str> = ["a", "b", "7"]
+    verify.property(seed: 5, trials: 300) { mut t =>
+        let text = ""
+        for _ in 0..t.pick(12) { text.push(letters[t.pick(letters.len())]) }
+        unpack(pack(text)) == text
+    }
+}

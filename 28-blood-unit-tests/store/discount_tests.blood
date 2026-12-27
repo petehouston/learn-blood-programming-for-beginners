@@ -1,0 +1,22 @@
+namespace store.discount
+
+test "refuses more than one hundred percent" {
+    let result = try reduce(1000, 101)
+    assert result is .Err(_)
+}
+
+test "everything for free is allowed" {
+    assert reduce(1000, 100)? == 0
+}
+
+test "a table of prices" {
+    let cases: Vec<(u64, u64, u64)> = [
+        (100, 10, 90),
+        (5, 50, 3),
+        (1, 99, 1),
+        (0, 50, 0),
+    ]
+    for (cents, percent, want) in cases {
+        std.test.assert_eq("$cents minus $percent%", reduce(cents, percent)?, want)
+    }
+}

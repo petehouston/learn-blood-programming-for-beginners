@@ -1,0 +1,27 @@
+namespace store.notes
+
+pub fn add(path: str, line: str) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let old = std.sys.Fs.read_text(path) ?? ""
+    std.sys.write_text(path, "$old$line\n")?
+}
+
+pub fn open_now() -> bool needs { std.sys.Clock } {
+    let hour = std.time.utc(std.sys.Clock.wall()).time.hour.to_u64()
+    hour >= 9 && hour < 18
+}
+
+test "adds lines at the end" {
+    provide { std.sys.MemFs } {
+        add("/notes.txt", "buy tea")?
+        add("/notes.txt", "sell cake")?
+        assert std.sys.Fs.read_text("/notes.txt")? == "buy tea\nsell cake\n"
+    }
+}
+
+test "closed at midnight and open at ten" {
+    provide { std.sys.Clock.Test } {
+        assert !open_now()
+        std.sys.Clock.Test.advance(std.time.seconds(10 * 3600))
+        assert open_now()
+    }
+}

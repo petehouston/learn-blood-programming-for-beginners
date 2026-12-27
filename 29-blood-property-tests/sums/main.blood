@@ -1,0 +1,19 @@
+namespace sums
+
+/// The sum of the numbers from 1 to n, without a loop.
+pub fn fast(n: u64) -> u64 { n * (n + 1) / 2 }
+
+pub fn slow(n: u64) -> u64 {
+    let sum: u64 = 0
+    for i in 1..n + 1 { sum += i }
+    sum
+}
+
+test "both ways give the same sum" {
+    verify.compare<u64, u64>(
+        .{ seed: 3, trials: 100 },
+        { mut t => t.pick(5000) },
+        { n => fast(n) },
+        { n => slow(n) },
+    )
+}

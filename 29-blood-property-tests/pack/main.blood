@@ -1,0 +1,36 @@
+namespace pack
+
+pub fn pack(text: str) -> str {
+    let out = ""
+    let count: u64 = 0
+    let last: Option<std.text.Char> = .None
+    for c in text.chars() {
+        if last is .Some(l) && l != c {
+            out.push("$count")
+            out.push_char(l)
+            count = 0
+        }
+        last = .Some(c)
+        count += 1
+    }
+    if last is .Some(l) {
+        out.push("$count")
+        out.push_char(l)
+    }
+    out
+}
+
+pub fn unpack(text: str) -> str {
+    let out = ""
+    let count: u64 = 0
+    for c in text.chars() {
+        if c >= '0' && c <= '9' { count = count * 10 + (c - '0').to_u64() }
+        else {
+            for _ in 0..count { out.push_char(c) }
+            count = 0
+        }
+    }
+    out
+}
+
+test "packs repeated letters" { assert pack("aaab") == "3a1b" }

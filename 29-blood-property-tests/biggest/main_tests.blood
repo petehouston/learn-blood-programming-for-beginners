@@ -1,0 +1,12 @@
+namespace biggest
+
+test "nothing is bigger than the biggest" {
+    verify.property(seed: 1, trials: 200) { mut t =>
+        let list: Vec<u64> = [t.pick(1000)]
+        for _ in 0..t.pick(8) { list.push(t.pick(1000)) }
+        let best = biggest(list.clone())
+        let ok = true
+        for x in list { if x > best { ok = false } }
+        ok
+    }
+}
