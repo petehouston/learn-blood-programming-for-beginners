@@ -1,0 +1,8 @@
+namespace notes
+
+pub fn main() fails { std.sys.IoError, http.RouteConflict } {
+    provide { std.sys.Host, memory.Memory, api.Notes.Http.App } {
+        std.sys.Stdio.eprintln("listening on http://localhost:8080/notes")
+        http.serve(8080)?
+    }
+}

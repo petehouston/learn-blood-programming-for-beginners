@@ -1,0 +1,22 @@
+namespace notes.api_tests
+
+test "add, read and delete a note" {
+    provide { notes.memory.Memory, notes.api.Notes.Http.App, http.Call.Loopback } {
+        let client = notes.api.Notes.Http.Client { base: "http://local" }
+        let tea = client.add(notes.api.Draft { text: " Buy tea " })?
+        assert tea == notes.api.Note { id: 1, text: "Buy tea" }
+        assert client.list()? == [tea]
+        assert client.get(1)?.text == "Buy tea"
+        assert client.remove(1)?.id == 1
+        assert client.list()?.is_empty()
+    }
+}
+
+test "mistakes have the right status" {
+    provide { notes.memory.Memory, notes.api.Notes.Http.App, http.Call.Loopback } {
+        assert http.call(.Get, "/notes/99").status == 404
+        assert http.call(.Get, "/nothing").status == 404
+        assert http.call(.Delete, "/notes/99").status == 404
+        assert http.call(.Get, "/notes").status == 200
+    }
+}

@@ -1,0 +1,35 @@
+namespace notes.memory
+
+pub struct State { next_id: u64 = 1, notes: Vec<notes.api.Note> = [] }
+
+pub layer Memory: notes.api.Notes {
+    let state: std.sync.Shared<std.sync.Mutex<State>> = std.sync.Shared.new_mutex<State>(State {})
+
+    fn list() -> Vec<notes.api.Note> {
+        std.sync.Shared.with_mutex(state, { s => s.notes.clone() })
+    }
+
+    fn get(id: u64) -> notes.api.Note fails { std.NotFound } {
+        std.sync.Shared.with_mutex(state, { s => s.notes.find({ n => n.id == id }) }) ?? fail std.NotFound {}
+    }
+
+    fn add(draft: notes.api.Draft) -> notes.api.Note fails { std.Malformed } {
+        let text = draft.text.trim().clone()
+        if text.is_empty() { fail std.Malformed { at: 0 } }
+        std.sync.Shared.with_mutex(state, { mut s =>
+            let note = notes.api.Note { id: s.next_id, text: text.clone() }
+            s.next_id += 1
+            s.notes.push(note.clone())
+            note
+        })
+    }
+
+    fn remove(id: u64) -> notes.api.Note fails { std.NotFound } {
+        let gone = std.sync.Shared.with_mutex(state, { mut s =>
+            let note = s.notes.find({ n => n.id == id })
+            s.notes.retain({ n => n.id != id })
+            note
+        })
+        gone ?? fail std.NotFound {}
+    }
+}

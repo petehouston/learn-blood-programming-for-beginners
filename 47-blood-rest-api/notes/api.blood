@@ -1,0 +1,23 @@
+namespace notes.api
+
+@derive(std.Json, Eq, Show)
+pub struct Note { id: u64, text: str }
+
+@derive(std.Json)
+pub struct Draft { text: str }
+
+@derive(http.Api)
+pub service Notes {
+    @http.get(path: "/notes")
+    fn list() -> Vec<Note>
+
+    @http.get(path: "/notes/{id}")
+    fn get(id: u64) -> Note fails { std.NotFound }
+
+    @http.post(path: "/notes", status: 201)
+    @http.body(draft)
+    fn add(draft: Draft) -> Note fails { std.Malformed }
+
+    @http.delete(path: "/notes/{id}")
+    fn remove(id: u64) -> Note fails { std.NotFound }
+}
