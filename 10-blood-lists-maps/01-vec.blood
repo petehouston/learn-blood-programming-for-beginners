@@ -1,0 +1,16 @@
+fn show(items: Vec<str>) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("${items.len()}: ${std.text.join(items, ", ")}\n")?
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let items: Vec<str> = ["milk", "bread"]
+    items.push("eggs")
+    items.insert(0, "coffee") ?? ()
+    show(items)?
+
+    items[1] = "oat milk"
+    let last = items.pop() ?? "nothing"
+    items.remove(0) ?? ""
+    show(items)?
+    std.sys.Stdio.write_out("removed $last at the end\n")?
+}

@@ -1,0 +1,17 @@
+fn say(text: str) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("$text\n")?
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let stock: Map<str, u64> = Map.new()
+    stock.insert("apple", 12)
+    stock.insert("pear", 5)
+    stock.insert("apple", 10)
+
+    say("${stock.len()} kinds of fruit")?
+    say("apples: ${stock.get("apple") ?? 0}")?
+    say("plums: ${stock.get("plum") ?? 0}, known: ${stock.contains("plum")}")?
+
+    if stock.remove("pear") is .Some(n) { say("removed $n pears")? }
+    say("${stock.len()} left")?
+}

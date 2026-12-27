@@ -1,0 +1,16 @@
+fn say(text: str) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("$text\n")?
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let ages: Map<str, u64> = Map.new()
+    ages.insert("Mia", 29)
+    ages.insert("Ana", 34)
+    ages.insert("Leo", 41)
+
+    ages.for_each { name, age => say("$name is $age")? }
+
+    let names = ages.keys()
+    names.sort()
+    say("in order: ${std.text.join(names, ", ")}")?
+}

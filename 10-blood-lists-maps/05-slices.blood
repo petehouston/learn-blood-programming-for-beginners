@@ -1,0 +1,14 @@
+fn sum(numbers: [u64]) -> u64 {
+    let total: u64 = 0
+    for n in numbers { total += n }
+    total
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let days: Vec<u64> = [3, 8, 2, 9, 4, 0, 1]
+    let limits: [u64; 3] = [5, 10, 20]
+    std.sys.Stdio.write_out("week ${sum(days)}\n")?
+    std.sys.Stdio.write_out("first three days ${sum(days[0..3])}\n")?
+    std.sys.Stdio.write_out("weekend ${sum(days[5..])}\n")?
+    std.sys.Stdio.write_out("limits ${sum(limits)}\n")?
+}

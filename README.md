@@ -41,6 +41,7 @@ Each folder has a README with the command and the output of every example. A few
 | 7 | [How to Use Conditionals in Blood](https://blog.petehouston.com/posts/blood-conditionals) | [`07-blood-conditionals`](07-blood-conditionals) | if, else, if as a value, early return, match basics |
 | 8 | [How to Use Loops in Blood](https://blog.petehouston.com/posts/blood-loops) | [`08-blood-loops`](08-blood-loops) | for, ranges, while, loop, break, continue, for else |
 | 9 | [How to Write Functions in Blood](https://blog.petehouston.com/posts/blood-functions) | [`09-blood-functions`](09-blood-functions) | Parameters, results, mut and move, needs, fails, recursion |
+| 10 | [How to Use Lists and Maps in Blood](https://blog.petehouston.com/posts/blood-lists-maps) | [`10-blood-lists-maps`](10-blood-lists-maps) | Vec, arrays, slices, sort, filter, Map, Set |
 
 ## Having a question?
 

@@ -1,0 +1,13 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let votes: Vec<str> = ["tea", "coffee", "tea", "juice", "coffee", "tea"]
+    let counts: Map<str, u64> = Map.new()
+    for vote in votes {
+        counts.insert(vote.clone(), (counts.get(vote) ?? 0) + 1)
+    }
+
+    let result = counts.entries()
+    result.sort_by { a, b => b.1.cmp(a.1) }
+    for (drink, n) in result {
+        std.sys.Stdio.write_out("$drink: $n\n")?
+    }
+}

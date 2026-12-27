@@ -1,0 +1,9 @@
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let seen: Set<str> = Set.new()
+    for visitor in ["Ana", "Leo", "Ana", "Mia", "Leo"] {
+        let is_new = seen.insert(visitor.clone())
+        if !is_new { std.sys.Stdio.write_out("$visitor is back\n")? }
+    }
+    std.sys.Stdio.write_out("${seen.len()} different visitors\n")?
+    std.sys.Stdio.write_out("${seen.contains("Mia")} ${seen.contains("Tom")}\n")?
+}

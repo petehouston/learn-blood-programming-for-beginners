@@ -1,0 +1,17 @@
+fn show(label: str, numbers: Vec<u64>) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("$label: $numbers\n")?
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let scores: Vec<u64> = [70, 95, 40, 95, 88]
+    scores.sort()
+    show("sorted", scores)?
+    scores.sort_by { a, b => b.cmp(a) }
+    show("highest first", scores)?
+    show("good ones", scores.filter { s => s >= 80 })?
+
+    scores.dedup()
+    scores.retain { s => s != 40 }
+    show("cleaned", scores)?
+    std.sys.Stdio.write_out("${scores.any { s => s > 90 }} ${scores.all { s => s > 90 }}\n")?
+}
