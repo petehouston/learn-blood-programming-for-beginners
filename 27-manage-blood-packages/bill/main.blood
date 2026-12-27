@@ -1,0 +1,17 @@
+namespace bill
+
+fn share(total: str, people: u64) -> str {
+    let answer: Option<str> = try {
+        let sum = decimal.Decimal.parse(total)?
+        let weights: Vec<u64> = [1 for _ in 0..people]
+        let parts = decimal.Decimal.allocate(sum, weights, 2)?
+        "$parts"
+    }
+    answer ?? "can't share $total"
+}
+
+pub fn main() needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln(share("100.00", 3))
+    std.sys.Stdio.eprintln(share("0.05", 4))
+    std.sys.Stdio.eprintln(share("a lot", 2))
+}

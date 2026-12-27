@@ -58,6 +58,7 @@ Each folder has a README with the command and the output of every example. A few
 | 24 | [How Services Work in Blood](https://blog.petehouston.com/posts/blood-services) | [`24-blood-services`](24-blood-services) | needs, provide, own services, layers, fake clock and environment |
 | 25 | [How to Work With Bytes in Blood](https://blog.petehouston.com/posts/blood-bytes) | [`25-blood-bytes`](25-blood-bytes) | u8, slices, Bytes, UTF-8, hex, binary formats |
 | 26 | [How to Organize Blood Code With Namespaces](https://blog.petehouston.com/posts/blood-namespaces) | [`26-blood-namespaces`](26-blood-namespaces) | namespace, pub, priv, several files, several programs |
+| 27 | [How to Manage Packages in Blood](https://blog.petehouston.com/posts/manage-blood-packages) | [`27-manage-blood-packages`](27-manage-blood-packages) | blood pkg, package.blood, lock file, caps, workspaces |
 
 ## Having a question?
 

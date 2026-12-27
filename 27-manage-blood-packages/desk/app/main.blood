@@ -1,0 +1,6 @@
+namespace app
+
+pub fn main() needs { std.sys.Stdio } {
+    let warning = colors.red("Stop!")
+    std.sys.Stdio.eprintln("$warning has ${colors.width(warning)} letters")
+}

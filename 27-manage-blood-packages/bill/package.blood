@@ -1,0 +1,6 @@
+Package {
+    name: "bill"
+    version: "0.1.0"
+    entry: "bill.main"
+    deps: [Dep { name: "decimal", source: .Blood }]
+}

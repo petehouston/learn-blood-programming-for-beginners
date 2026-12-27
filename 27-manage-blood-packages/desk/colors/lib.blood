@@ -1,0 +1,16 @@
+namespace colors
+
+/// Puts the codes for red around a text.
+pub fn red(text: str) -> str { "\x1b[31m$text\x1b[0m" }
+
+/// The number of visible characters, without the color codes.
+pub fn width(text: str) -> u64 {
+    let count: u64 = 0
+    let inside = false
+    for c in text.chars() {
+        if c == '\x1b' { inside = true }
+        if !inside { count += 1 }
+        if inside && c == 'm' { inside = false }
+    }
+    count
+}
